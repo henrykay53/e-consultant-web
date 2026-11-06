@@ -17,7 +17,7 @@ const AreaDetail = () => {
   if (!area) return <Navigate to="/areas" replace />;
 
   const isIsland = area.zone === "lagosIsland";
-  const waMessage = `Hello ${company.name}, I need fumigation in ${area.name}, Lagos. Please send me a quote.`;
+  const waMessage = `Hello ${company.name}, I need fumigation in ${area.name}, Lagos. I'd like to book a call and inspection.`;
 
   const schema = {
     "@context": "https://schema.org",
@@ -32,7 +32,7 @@ const AreaDetail = () => {
     <>
       <Seo
         title={`Fumigation in ${area.name}, Lagos`}
-        description={`${area.blurb} Licensed technicians, discreet vehicles and a 30-day guarantee. Call ${company.phoneDisplay}.`}
+        description={`${area.blurb} Inspection first, then a quote you agree.`}
         path={`/areas/${area.id}`}
         schema={schema}
       />
@@ -47,15 +47,15 @@ const AreaDetail = () => {
         title={`Fumigation & Pest Control in ${area.name}`}
         lede={area.blurb}
       >
-        <div className="mt-7 flex flex-col sm:flex-row gap-3">
-          <CallButton source={`area-${area.id}`} />
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <WhatsAppButton source={`area-${area.id}`} message={waMessage} />
+          <CallButton source={`area-${area.id}`} />
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
           <LiveStatus />
           {isIsland && (
             <span className="inline-flex items-center gap-1.5 text-sm font-bold px-3 py-1.5 rounded-full bg-brand-100 text-brand-700 border border-brand-200">
-              <Clock3 size={13} aria-hidden="true" /> Same-day slots most weekdays
+              <Clock3 size={13} aria-hidden="true" /> Same-day inspection slots most weekdays
             </span>
           )}
         </div>
@@ -104,7 +104,7 @@ const AreaDetail = () => {
           </div>
 
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-2xl font-bold">Get a quote for {area.name}</h2>
+            <h2 className="text-2xl font-bold">Book an inspection in {area.name}</h2>
             <p className="mt-2 text-sm text-ink-muted">
               Or just ring us — it&apos;s usually faster.
             </p>

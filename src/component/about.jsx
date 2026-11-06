@@ -1,6 +1,6 @@
 import {
-  Target, BadgeCheck, Leaf, ShieldCheck, FileCheck2,
-  SprayCan, Truck,
+  Target, BadgeCheck, Leaf, FileCheck2,
+  SprayCan, Users,
 } from "lucide-react";
 import Seo from "./seo";
 import PageHeader from "./pageHeader";
@@ -25,32 +25,32 @@ const pillars = [
   },
   {
     icon: BadgeCheck,
-    title: "Licensed & compliant",
-    body: "A CAC-registered limited company, insured, using only regulator-approved products. We issue a treatment certificate on every job.",
+    title: "Registered & accountable",
+    body: "A CAC-registered limited company, registered with EHORECON and a member of the Pest Control Association of Nigeria (PECAN).",
   },
   {
     icon: Leaf,
     title: "Safe by design",
-    body: "Child and pet-safe formulations wherever the job allows, with written re-entry times handed over before we leave your property.",
+    body: "Products and methods chosen with children and pets in mind, with written re-entry times handed over before we leave your property.",
   },
 ];
 
 const credentials = [
   { icon: FileCheck2, label: "CAC registered", detail: "Limited liability company" },
-  { icon: SprayCan, label: "Approved products", detail: "Regulator-listed only" },
+  { icon: SprayCan, label: "EHORECON registered", detail: "PECAN member" },
 ];
 
 const About = () => (
   <>
     <Seo
       title="About Us"
-      description={`${company.legalName} — a licensed fumigation and pest control company serving Lagos Island and Mainland since ${company.foundedYear}.`}
+      description={`${company.legalName} — an EHORECON-registered fumigation and pest control company serving Lagos Island and Mainland since ${company.foundedYear}.`}
       path="/about"
     />
 
     <PageHeader
       eyebrow={`Since ${company.foundedYear}`}
-      title="The same team, for a quarter of a century"
+      title={`${yearsOperating} years of pest control in Lagos`}
       lede={`${company.legalName} has been treating homes, estates and businesses across Lagos for ${yearsOperating} years. Our technicians are trained in-house — we don't subcontract day labour into your home.`}
     />
 
@@ -113,20 +113,16 @@ const About = () => (
               you&apos;re making the same phone call.
             </p>
             <p>
-              We inspect before we quote — drains, soakaways, roof voids, the
-              back of the kitchen units. Then we treat the source, write down
-              exactly what we used, and hand you a certificate for your estate
-              or facility manager.
-            </p>
-            <p>
-              If they come back inside thirty days, so do we. At no cost.
+              We inspect before we treat — drains, soakaways, roof voids, the
+              back of the kitchen units. Then we treat the source and write down
+              exactly what we used and when it&apos;s safe to go back in.
             </p>
           </div>
 
           <ul className="mt-7 space-y-3">
             {[
-              [Truck, "Discreet, unmarked vehicles — your neighbours don't need to know"],
-              [FileCheck2, "A written treatment certificate on completion"],
+              [Users, "Uniformed technicians, trained in-house — no day-labour subcontractors"],
+              [FileCheck2, "Written notes on what we used and when it's safe to return"],
             ].map(([Icon, text]) => (
               <li key={text} className="flex items-start gap-3">
                 <Icon size={18} className="text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
@@ -164,8 +160,8 @@ const About = () => (
         <p className="eyebrow text-brass-600">The people who turn up</p>
         <h2 className="mt-3 text-4xl font-bold">Meet the technicians</h2>
         <p className="text-ink-soft mt-4 max-w-2xl mx-auto leading-relaxed">
-          The same faces, job after job. Each one carries photo ID your estate
-          security can check before they come through the gate.
+          The same faces, job after job — trained in-house, not day-labour
+          subcontractors.
         </p>
 
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mt-12">
@@ -186,9 +182,6 @@ const About = () => (
                 <figcaption className="text-left">
                   <h3 className="font-display text-lg font-bold">{member.name}</h3>
                   <p className="text-sm text-ink-muted">{member.role}</p>
-                  <p className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-verified">
-                    <ShieldCheck size={12} aria-hidden="true" /> ID verified
-                  </p>
                 </figcaption>
               </figure>
             </article>

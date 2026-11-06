@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Seo from "./seo";
-import CallButton from "./callButton";
 import WhatsAppButton from "./whatsappButton";
 import LiveStatus from "./liveStatus";
 import { services } from "../data";
@@ -23,8 +22,7 @@ const NotFound = () => (
         unfortunately, is still there — so let&apos;s deal with that instead.
       </p>
 
-      <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <CallButton source="404" />
+      <div className="mt-8 flex flex-wrap items-center gap-3 justify-center">
         <WhatsAppButton
           source="404"
           message="Hi! I hit a broken link on your website."

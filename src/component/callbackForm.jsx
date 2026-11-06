@@ -58,6 +58,7 @@ const CallbackForm = ({ source = "callback", area = "" }) => {
           className="mt-3 inline-block text-sm font-bold text-brand-700 underline underline-offset-4"
         >
           message us on WhatsApp now
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
     );
@@ -75,7 +76,7 @@ const CallbackForm = ({ source = "callback", area = "" }) => {
       <input type="hidden" name="form-name" value={FORM_NAME} />
       <input type="hidden" name="area" value={area} />
       <input type="hidden" name="source" value={source} />
-      <p className="hidden">
+      <p className="hidden" aria-hidden="true">
         <label>
           Leave this empty: <input name="bot-field" tabIndex={-1} />
         </label>
@@ -92,6 +93,7 @@ const CallbackForm = ({ source = "callback", area = "" }) => {
           <input
             id="cb-name"
             name="name"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
@@ -104,6 +106,7 @@ const CallbackForm = ({ source = "callback", area = "" }) => {
           <input
             id="cb-phone"
             name="phone"
+            autoComplete="tel"
             type="tel"
             inputMode="tel"
             value={phone}

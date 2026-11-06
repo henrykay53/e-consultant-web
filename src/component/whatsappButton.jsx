@@ -1,33 +1,42 @@
-import { MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import RoundAction from "./roundAction";
 import { company, waHref } from "../siteConfig";
 import { trackWhatsApp } from "../helper";
 
-const styles = {
-  solid: "bg-whatsapp text-white hover:brightness-95 shadow-lg shadow-black/10",
-  outline: "border-2 border-bone-300 text-ink hover:border-brand-300 hover:bg-white",
-  onDark: "border-2 border-white/30 text-white hover:bg-white/10",
+/**
+ * Round WhatsApp button, the site's primary action. Drawn in the brand
+ * palette rather than WhatsApp green so it sits with the rest of the
+ * design; the logo alone makes it recognisable.
+ */
+const variants = {
+  primary: { colors: "bg-brand-600 text-white hover:bg-brand-800 shadow-lg shadow-brand-900/25", pulse: "bg-brand-600/50" },
+  onDark: { colors: "bg-brass-300 text-brand-950 hover:bg-brass-100 shadow-lg shadow-black/25", pulse: "bg-brass-300/60" },
 };
 
 const WhatsAppButton = ({
   source,
   message = `Hello ${company.name}, I'd like to ask about fumigation.`,
-  variant = "outline",
+  variant = "primary",
   size = "lg",
-  label = "WhatsApp us",
+  pulse = false,
+  tooltipSide,
   className = "",
 }) => (
-  <a
+  <RoundAction
     href={waHref(message)}
-    target="_blank"
-    rel="noopener noreferrer"
+    external
     onClick={() => trackWhatsApp(source)}
-    className={`inline-flex items-center justify-center rounded-xl font-bold tracking-tight transition-all active:scale-[0.98] ${
-      styles[variant]
-    } ${size === "lg" ? "px-7 py-4 text-base gap-3" : "px-5 py-3 text-sm gap-2.5"} ${className}`}
-  >
-    <MessageCircle size={size === "lg" ? 20 : 17} aria-hidden="true" />
-    {label}
-  </a>
+    label="Message us on WhatsApp (opens in a new tab)"
+    tooltip="WhatsApp us"
+    colors={variants[variant].colors}
+    pulseColor={variants[variant].pulse}
+    pulse={pulse}
+    size={size}
+    tooltipSide={tooltipSide}
+    className={className}
+    icon={FaWhatsapp}
+    iconBoost={4}
+  />
 );
 
 export default WhatsAppButton;

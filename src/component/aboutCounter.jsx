@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
 import { Users, Clock, UserCheck } from "lucide-react";
 import { yearsOperating } from "../siteConfig";
 
@@ -16,8 +15,24 @@ const DURATION = 1400;
 
 const CounterItem = ({ icon: Icon, label, value, suffix }) => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const reduceMotion = useReducedMotion();
+  const [inView, setInView] = useState(false);
+
+  // Start counting once 40% of the row is on screen, then stop watching.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return setInView(true);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Server-rendered output carries the real figure, so the numbers are in
   // the prerendered HTML for crawlers and for anyone without JavaScript.
@@ -28,7 +43,7 @@ const CounterItem = ({ icon: Icon, label, value, suffix }) => {
 
   useEffect(() => {
     if (!inView) return undefined;
-    if (reduceMotion) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCount(value);
       return undefined;
     }
@@ -47,7 +62,7 @@ const CounterItem = ({ icon: Icon, label, value, suffix }) => {
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView, reduceMotion, value]);
+  }, [inView, value]);
 
   return (
     <div
@@ -58,14 +73,19 @@ const CounterItem = ({ icon: Icon, label, value, suffix }) => {
         <Icon className="w-6 h-6 text-brass-300" aria-hidden="true" />
       </span>
 
-      <span className="font-display text-5xl md:text-6xl font-bold text-white tabular leading-none">
+      {/* Screen readers get the final figure, not every frame of the count. */}
+      <span className="sr-only">
+        {value.toLocaleString("en-NG")}
+        {suffix} {label}
+      </span>
+      <span aria-hidden="true" className="font-display text-5xl md:text-6xl font-bold text-white tabular leading-none">
         {count.toLocaleString("en-NG")}
         {suffix}
       </span>
 
       <span className="mt-3 h-px w-8 bg-brass-500/50" aria-hidden="true" />
 
-      <p className="mt-3 eyebrow text-brand-100/70">{label}</p>
+      <p aria-hidden="true" className="mt-3 eyebrow text-brand-100/70">{label}</p>
     </div>
   );
 };

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import {
-  Phone,
   Mail,
   MapPin,
   Clock3,
@@ -10,10 +9,11 @@ import {
   Star,
   ShieldCheck,
 } from "lucide-react";
-import { company, telHref, mailHref, yearsOperating } from "../siteConfig";
+import { company, mailHref, yearsOperating } from "../siteConfig";
 import { services, serviceAreas } from "../data";
-import { trackCall, trackEmail } from "../helper";
+import { trackEmail } from "../helper";
 import { hoursSummary } from "./availability";
+import WhatsAppButton from "./whatsappButton";
 
 const quickLinks = [
   { path: "/services", label: "Services" },
@@ -56,7 +56,7 @@ const Footer = () => {
             </div>
 
             <p className="mt-4 text-sm leading-relaxed">
-              Licensed fumigation and pest control across Lagos Island and the
+              Fumigation and pest control across Lagos Island and the
               Mainland. Keeping homes, estates and businesses pest-free since{" "}
               {company.foundedYear}.
             </p>
@@ -66,7 +66,7 @@ const Footer = () => {
                 <Star key={i} size={13} className="fill-brass-300 text-brass-300" />
               ))}
               <span className="ml-2 text-xs text-brand-100/70">
-                {yearsOperating} years in Lagos
+                {yearsOperating} years in operation
               </span>
             </div>
 
@@ -77,11 +77,11 @@ const Footer = () => {
                     key={key}
                     href={company.social[key]}
                     target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
+                    rel="noopener noreferrer"
+                    aria-label={`${label} (opens in a new tab)`}
                     className="w-9 h-9 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 hover:text-white transition-colors"
                   >
-                    <Icon size={16} />
+                    <Icon size={16} aria-hidden="true" />
                   </a>
                 ))}
               </div>
@@ -132,14 +132,10 @@ const Footer = () => {
             <h2 className="font-display text-white font-bold mb-4">Get in touch</h2>
             <ul className="space-y-3.5 text-sm">
               <li>
-                <a
-                  href={telHref}
-                  onClick={() => trackCall("footer")}
-                  className="flex items-center gap-2.5 text-white font-bold text-base hover:text-brass-300 transition-colors"
-                >
-                  <Phone size={16} className="text-brass-300 shrink-0" />
-                  <span className="tabular">{company.phoneDisplay}</span>
-                </a>
+                <div className="flex items-center gap-3">
+                  <WhatsAppButton source="footer" variant="onDark" size="md" />
+                  <span className="text-white font-bold">WhatsApp us</span>
+                </div>
               </li>
               <li>
                 <a
@@ -161,7 +157,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-2.5 text-brass-300 font-medium pt-1">
                 <ShieldCheck size={16} className="shrink-0 mt-0.5" />
-                Licensed, insured &amp; CAC registered
+                CAC registered · EHORECON registered · PECAN member
               </li>
             </ul>
           </div>

@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, Phone, Mail, MapPin, ShieldCheck } from "lucide-react";
-import { company, telHref, mailHref } from "../siteConfig";
-import { trackCall, trackEmail } from "../helper";
+import { Menu, X, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { company, mailHref } from "../siteConfig";
+import { trackEmail } from "../helper";
 import LiveStatus from "./liveStatus";
 import CallButton from "./callButton";
 
 const navLinks = [
+  { label: "Bed Bugs", path: "/services/bed-bug-treatment" },
   { label: "Services", path: "/services" },
   { label: "Areas", path: "/areas" },
   { label: "About", path: "/about" },
@@ -62,20 +63,13 @@ const Header = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4">
           <span className="hidden sm:flex items-center gap-2">
             <MapPin size={13} aria-hidden="true" className="text-brass-300" />
-            Lagos Island &amp; Mainland · Same-day on the Island
+            Lagos Island &amp; Mainland · Same-day inspections on the Island
           </span>
           <div className="flex items-center gap-5 ml-auto">
             <span className="hidden md:block">
               <LiveStatus onDark />
             </span>
-            <a
-              href={telHref}
-              onClick={() => trackCall("top-bar")}
-              className="font-bold text-white hover:text-brass-300 transition-colors flex items-center gap-1.5"
-            >
-              <Phone size={13} aria-hidden="true" />
-              <span className="tabular">{company.phoneDisplay}</span>
-            </a>
+            <CallButton source="top-bar" variant="onDark" size="sm" />
           </div>
         </div>
       </div>
@@ -175,9 +169,12 @@ const Header = () => {
             </div>
 
             <div className="px-6">
-              <CallButton source="mobile-menu" className="w-full" label="Call" />
-              <div className="mt-3 flex justify-center">
-                <LiveStatus />
+              <div className="flex items-center justify-between gap-4 rounded-2xl bg-bone border border-bone-300 p-4">
+                <div>
+                  <p className="font-display font-bold">Talk to a technician</p>
+                  <div className="mt-1"><LiveStatus /></div>
+                </div>
+                <CallButton source="mobile-menu" size="md" />
               </div>
             </div>
 
@@ -216,7 +213,7 @@ const Header = () => {
                 {company.addressLine}
               </p>
               <p className="flex items-center gap-2.5 text-verified font-medium pt-1">
-                <ShieldCheck size={16} className="shrink-0" /> Licensed &amp; insured
+                <ShieldCheck size={16} className="shrink-0" /> EHORECON registered · PECAN member
               </p>
             </div>
           </div>

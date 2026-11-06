@@ -49,7 +49,7 @@ const Areas = () => {
     <>
       <Seo
         title="Areas We Cover in Lagos"
-        description="Licensed fumigation across Lekki, Victoria Island, Ikoyi, Ajah, Ikeja, Yaba, Surulere and Gbagada. Same-day slots on the Island, scheduled runs to the Mainland."
+        description="Fumigation and pest control across Lekki, Victoria Island, Ikoyi, Ajah, Ikeja, Yaba, Surulere and Gbagada. Same-day inspection slots on the Island, scheduled runs to the Mainland."
         path="/areas"
       />
 
@@ -84,7 +84,7 @@ const Areas = () => {
 
       <CallBand
         heading="Don't see your estate?"
-        body="We cover more of Lagos than we list here. Ring us with your address and we'll tell you straight away whether we can reach you today."
+        body="We cover more of Lagos than we list here. Send us your address on WhatsApp or give us a call, and we'll tell you when we can get to you."
         source="band-areas"
       />
     </>

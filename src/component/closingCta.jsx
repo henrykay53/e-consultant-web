@@ -1,4 +1,4 @@
-import { ShieldCheck, Clock3, Receipt } from "lucide-react";
+import { ShieldCheck, Clock3, ClipboardCheck } from "lucide-react";
 import CallButton from "./callButton";
 import WhatsAppButton from "./whatsappButton";
 import CallbackForm from "./callbackForm";
@@ -6,9 +6,9 @@ import LiveStatus from "./liveStatus";
 import { company } from "../siteConfig";
 
 const assurances = [
-  { icon: Clock3, text: "Same-day slots on the Island most weekdays" },
-  { icon: ShieldCheck, text: "Licensed technicians, treatment certificate provided" },
-  { icon: Receipt, text: "Firm price agreed before anyone starts work" },
+  { icon: Clock3, text: "Same-day inspection slots on the Island most weekdays" },
+  { icon: ShieldCheck, text: "Uniformed technicians, trained in-house" },
+  { icon: ClipboardCheck, text: "Call and inspection first — your quote is agreed before any work starts" },
 ];
 
 /**
@@ -28,7 +28,7 @@ const ClosingCta = () => (
           </h2>
           <p className="mt-5 text-brand-100/85 leading-relaxed max-w-lg">
             Most people ring us after living with it for weeks. It rarely takes
-            as long, or costs as much, as they expected.
+            as long as they expected.
           </p>
 
           <ul className="mt-7 space-y-3">
@@ -40,13 +40,13 @@ const ClosingCta = () => (
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <CallButton source="closing-cta" variant="onDark" />
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <WhatsAppButton
               source="closing-cta"
               variant="onDark"
               message={`Hello ${company.name}, I'd like to book a fumigation.`}
             />
+            <CallButton source="closing-cta" variant="onDark" />
           </div>
 
           <div className="mt-5">

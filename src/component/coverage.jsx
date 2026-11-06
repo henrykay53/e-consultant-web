@@ -34,7 +34,7 @@ const Coverage = () => {
                 Lagos Island
               </h3>
               <p className="mt-2.5 text-brand-100/85 text-sm leading-relaxed">
-                Same-day slots most weekdays. Estate clearance handled for you.
+                Same-day inspection slots on most weekdays.
               </p>
 
               <ul className="mt-6 flex flex-wrap gap-2">

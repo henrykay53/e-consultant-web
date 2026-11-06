@@ -3,6 +3,7 @@ import { MessageCircle, Loader2, CheckCircle2, AlertCircle } from "lucide-react"
 import { services, serviceAreas } from "../data";
 import { company, waHref } from "../siteConfig";
 import { trackLead, trackWhatsApp } from "../helper";
+import { QuoteNotice } from "./quoteProcess";
 
 const FORM_NAME = "quote-request";
 
@@ -97,7 +98,7 @@ const Form = ({
       }`}
     >
       <input type="hidden" name="form-name" value={FORM_NAME} />
-      <p className="hidden">
+      <p className="hidden" aria-hidden="true">
         <label>
           Leave this empty: <input name="bot-field" tabIndex={-1} />
         </label>
@@ -106,10 +107,11 @@ const Form = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="qf-name" className="block text-sm font-semibold text-ink-soft mb-1.5">
-            Your name <span className="text-urgent-600">*</span>
+            Your name <span className="text-urgent-600" aria-hidden="true">*</span>
           </label>
           <input
             id="qf-name"
+            autoComplete="name"
             name="name"
             value={values.name}
             onChange={set("name")}
@@ -121,10 +123,11 @@ const Form = ({
 
         <div>
           <label htmlFor="qf-phone" className="block text-sm font-semibold text-ink-soft mb-1.5">
-            Phone number <span className="text-urgent-600">*</span>
+            Phone number <span className="text-urgent-600" aria-hidden="true">*</span>
           </label>
           <input
             id="qf-phone"
+            autoComplete="tel"
             name="phone"
             type="tel"
             inputMode="tel"
@@ -142,6 +145,7 @@ const Form = ({
           </label>
           <input
             id="qf-email"
+            autoComplete="email"
             name="email"
             type="email"
             value={values.email}
@@ -157,6 +161,7 @@ const Form = ({
           </label>
           <input
             id="qf-area"
+            autoComplete="off"
             name="area"
             list="qf-areas"
             value={values.area}
@@ -220,29 +225,31 @@ const Form = ({
         ) : (
           <>
             <MessageCircle size={18} aria-hidden="true" />
-            Request Free Quote
+            Request a call
           </>
         )}
       </button>
 
+      <QuoteNotice className="mt-4" />
+
       <p className="mt-3 text-xs text-ink-muted">
         We will send your details and open WhatsApp so you can talk to us right
-        away. We only use your number to quote and book your job — we never
-        share it with anyone else.
+        away. We only use your number to arrange your call, inspection and quote, and we
+        don&apos;t sell it or pass it on to other companies.
       </p>
 
       <div aria-live="polite">
         {status === "sent" && (
           <p className="mt-3 text-sm text-brand-700 flex items-center gap-2 font-medium">
             <CheckCircle2 size={16} aria-hidden="true" />
-            Received — we have your details and will call you back shortly.
+            Received — we have your details and will call you back shortly to book your inspection.
           </p>
         )}
         {status === "error" && (
           <p className="mt-3 text-sm text-urgent-700 flex items-start gap-2">
             <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
             We could not save your details automatically. Please continue in
-            WhatsApp, or call {company.phoneDisplay} directly.
+            WhatsApp, or call us directly.
           </p>
         )}
       </div>

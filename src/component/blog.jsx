@@ -1,151 +1,156 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Search, ArrowRight } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import Seo from "./seo";
 import PageHeader from "./pageHeader";
-import { blogPosts } from "../data";
-import { logEvent } from "../helper";
 import CallBand from "./callBand";
+import { logEvent } from "../helper";
+import { iconForService } from "../serviceIcons";
+import { sortedPosts, topics, topicOf, formatDate, readingTime } from "../blogUtils";
 
-const POSTS_PER_PAGE = 6;
+const ALL = "All";
+
+/** Photo if the post has one, otherwise an icon tile for its service. */
+const Cover = ({ post, className }) => {
+  if (post.image) {
+    return (
+      <img
+        src={post.image}
+        alt=""
+        width="640"
+        height="360"
+        loading="lazy"
+        className={`w-full object-cover ${className}`}
+      />
+    );
+  }
+  const Icon = iconForService(post.relatedService);
+  return (
+    <div
+      className={`relative overflow-hidden bg-brand-900 bugs-dark flex items-center justify-center ${className}`}
+      aria-hidden="true"
+    >
+      <Icon size={44} className="relative text-brass-300" />
+    </div>
+  );
+};
+
+const Meta = ({ post }) => (
+  <p className="flex flex-wrap items-center gap-x-2 text-xs text-ink-muted">
+    <time dateTime={post.date}>{formatDate(post.date)}</time>
+    <span aria-hidden="true">·</span>
+    <span className="inline-flex items-center gap-1">
+      <Clock size={12} aria-hidden="true" /> {readingTime(post)} min read
+    </span>
+  </p>
+);
+
+const openPost = (post) => logEvent("blog_post_open", { label: post.title, post_id: post.id });
+
+const FeaturedPost = ({ post }) => (
+  <Link
+    to={`/blog/${post.id}`}
+    onClick={() => openPost(post)}
+    className="group grid md:grid-cols-2 rounded-3xl overflow-hidden border border-bone-300 bg-bone hover:border-brand-300 hover:shadow-xl hover:shadow-brand-950/8 transition-all"
+  >
+    <Cover post={post} className="h-56 md:h-full min-h-[16rem]" />
+    <div className="p-7 md:p-9 flex flex-col justify-center">
+      <p className="eyebrow text-brass-600">Latest · {topicOf(post)}</p>
+      <h2 className="mt-3 font-display text-2xl md:text-3xl font-bold leading-tight group-hover:text-brand-700 transition-colors">
+        {post.title}
+      </h2>
+      <p className="mt-3 text-ink-soft leading-relaxed">{post.excerpt}</p>
+      <div className="mt-5">
+        <Meta post={post} />
+      </div>
+      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 group-hover:gap-2.5 transition-all">
+        Read the guide <ArrowRight size={15} aria-hidden="true" />
+      </span>
+    </div>
+  </Link>
+);
+
+const PostCard = ({ post }) => (
+  <article className="h-full">
+    <Link
+      to={`/blog/${post.id}`}
+      onClick={() => openPost(post)}
+      className="group flex flex-col h-full rounded-2xl overflow-hidden border border-bone-300 bg-bone hover:border-brand-300 hover:shadow-xl hover:shadow-brand-950/8 transition-all"
+    >
+      <Cover post={post} className="h-44" />
+      <div className="p-6 flex flex-col flex-grow">
+        <p className="eyebrow text-brass-600">{topicOf(post)}</p>
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug group-hover:text-brand-700 transition-colors">
+          {post.title}
+        </h3>
+        <p className="mt-2 text-sm text-ink-soft leading-relaxed flex-grow">{post.excerpt}</p>
+        <div className="mt-5">
+          <Meta post={post} />
+        </div>
+      </div>
+    </Link>
+  </article>
+);
 
 const BlogList = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
+  const [topic, setTopic] = useState(ALL);
 
-  const filteredPosts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return blogPosts;
-    return blogPosts.filter(
-      (post) =>
-        post.title.toLowerCase().includes(q) ||
-        post.excerpt.toLowerCase().includes(q) ||
-        post.tags.some((tag) => tag.toLowerCase().includes(q))
-    );
-  }, [searchQuery]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
-  const paginatedPosts = useMemo(() => {
-    const start = (currentPage - 1) * POSTS_PER_PAGE;
-    return filteredPosts.slice(start, start + POSTS_PER_PAGE);
-  }, [filteredPosts, currentPage]);
+  const posts = topic === ALL ? sortedPosts : sortedPosts.filter((p) => topicOf(p) === topic);
+  const [featured, ...rest] = topic === ALL ? posts : [null, ...posts];
 
   return (
     <>
       <Seo
-        title="Pest Control &amp; Fumigation Blog"
-        description="Practical fumigation and pest control advice for Lagos homes, estates, short-lets and businesses. Termites, rodents, bed bugs and prevention guides."
+        title="Pest Control Guides for Lagos Homes"
+        description="Practical, sourced pest control guides for Lagos homes, estates, short-lets and businesses: bed bugs, rodents and Lassa fever, snakes, cockroaches, termites and safe treatment."
         path="/blog"
       />
 
       <PageHeader
         eyebrow="Guides"
-        title="What we've learned, written down"
-        lede="Practical advice for Lagos homes, estates and short-lets — from the jobs we actually get called to."
-      >
-        <div className="mt-8 max-w-md mx-auto relative">
-          <Search
-            size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none"
-            aria-hidden="true"
-          />
-          <label htmlFor="blog-search" className="sr-only">
-            Search blog posts
-          </label>
-          <input
-            id="blog-search"
-            type="search"
-            placeholder="Search posts…"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="w-full border border-bone-300 rounded-xl pl-12 pr-4 py-3.5 text-sm bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-100 outline-none transition"
-          />
-        </div>
-      </PageHeader>
+        title="Pest control, explained properly"
+        lede="Practical guides for Lagos homes, estates and short-lets, based on public-health and university research, with every source listed."
+      />
 
-    <div className="bg-white section-y">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {paginatedPosts.length > 0 ? (
-          paginatedPosts.map((post) => (
-            <motion.article
-              key={post.id}
-              className="bg-bone rounded-2xl border border-bone-300 overflow-hidden hover:border-brand-300 hover:shadow-xl hover:shadow-brand-950/8 transition-all"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <Link
-                to={`/blog/${post.id}`}
-                onClick={() =>
-                  logEvent("blog_post_open", { label: post.title, post_id: post.id })
-                }
-                className="group block h-full"
+      <section className="bg-white section-y">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div role="group" aria-label="Filter guides by topic" className="flex flex-wrap gap-2">
+            {[ALL, ...topics].map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={topic === t}
+                onClick={() => setTopic(t)}
+                className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                  topic === t
+                    ? "bg-brand-600 border-brand-600 text-white"
+                    : "bg-white border-bone-300 text-ink-soft hover:border-brand-300 hover:text-brand-700"
+                }`}
               >
-                <img
-                  src={post.image}
-                  alt=""
-                  width="640"
-                  height="360"
-                  loading="lazy"
-                  className="w-full h-48 object-cover"
-                />
-                <div className="p-6">
-                  <time className="text-sm text-ink-muted" dateTime={post.date}>
-                    {post.date}
-                  </time>
-                  <h2 className="font-display text-xl font-bold mt-1 group-hover:text-brand-700 transition-colors">
-                    {post.title}
-                  </h2>
-                  <p className="text-ink-soft text-sm mt-3 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 group-hover:gap-2.5 transition-all">
-                    Read more <ArrowRight size={15} />
-                  </span>
-                </div>
-              </Link>
-            </motion.article>
-          ))
-        ) : (
-          <p className="text-center col-span-full text-ink-muted text-lg py-12">
-            No posts match “{searchQuery}”.
-          </p>
-        )}
+                {t}
+              </button>
+            ))}
+          </div>
+
+          {featured && (
+            <div className="mt-8">
+              <FeaturedPost post={featured} />
+            </div>
+          )}
+
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {rest.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </div>
       </section>
 
-      {filteredPosts.length > POSTS_PER_PAGE && (
-        <nav className="flex justify-center items-center mt-12 gap-4" aria-label="Pagination">
-          <button
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage((p) => p - 1)}
-            className="px-5 py-2.5 rounded-xl border border-bone-300 bg-white text-sm font-bold hover:border-brand-300 hover:text-brand-700 disabled:opacity-40 disabled:hover:border-bone-300 transition-colors"
-          >
-            Previous
-          </button>
-          <span className="text-sm text-ink-soft">
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage((p) => p + 1)}
-            className="px-5 py-2.5 rounded-xl border border-bone-300 bg-white text-sm font-bold hover:border-brand-300 hover:text-brand-700 disabled:opacity-40 disabled:hover:border-bone-300 transition-colors"
-          >
-            Next
-          </button>
-        </nav>
-      )}
       <CallBand
         heading="Reading up because something's already in the house?"
-        body="Articles help. A technician helps faster. Tell us what you're seeing and we'll tell you what it takes to clear it."
+        body="Guides help. A technician helps faster. Tell us what you're seeing and we'll book an inspection."
         source="band-blog"
       />
-      </div>
-    </div>
     </>
   );
 };

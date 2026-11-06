@@ -1,45 +1,30 @@
 import { Phone } from "lucide-react";
+import RoundAction from "./roundAction";
 import { company, telHref } from "../siteConfig";
 import { trackCall } from "../helper";
 
 /**
- * The single most important element on this site.
- *
- * The phone number is written into the button rather than hidden behind
- * "Call us", because a visible number is itself a trust signal — and on
- * desktop, where tel: does nothing useful, it is the only thing that works.
+ * Round call button, the quieter partner to WhatsApp: outlined, never
+ * pulses. Used only where someone is ready to talk — hero, service and
+ * area headers, the contact page, call bands and the header. The number
+ * isn't printed on the page; it's in the aria-label and the hover tooltip.
  */
-const styles = {
-  primary:
-    "bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-900/20",
-  onDark:
-    "bg-white text-brand-700 hover:bg-brass-100 shadow-lg shadow-black/20",
-  outline:
-    "border-2 border-brand-600 text-brand-700 hover:bg-brand-50",
+const variants = {
+  primary: "bg-white text-brand-700 ring-1 ring-brand-200 hover:ring-brand-600 hover:bg-brand-50 shadow-sm",
+  onDark: "bg-white/10 text-white ring-1 ring-white/35 hover:bg-white hover:text-brand-700",
 };
 
-const sizes = {
-  lg: "px-7 py-4 text-base gap-3",
-  md: "px-5 py-3 text-sm gap-2.5",
-};
-
-const CallButton = ({
-  source,
-  variant = "primary",
-  size = "lg",
-  label = "Call",
-  className = "",
-}) => (
-  <a
+const CallButton = ({ source, variant = "primary", size = "lg", className = "" }) => (
+  <RoundAction
     href={telHref}
     onClick={() => trackCall(source)}
-    className={`inline-flex items-center justify-center rounded-xl font-bold tracking-tight transition-all active:scale-[0.98] ${styles[variant]} ${sizes[size]} ${className}`}
-  >
-    <Phone size={size === "lg" ? 20 : 17} aria-hidden="true" />
-    <span>
-      {label} <span className="tabular">{company.phoneDisplay}</span>
-    </span>
-  </a>
+    label={`Call us on ${company.phoneDisplay}`}
+    tooltip={<>Call <span className="tabular">{company.phoneDisplay}</span></>}
+    colors={variants[variant]}
+    size={size}
+    className={className}
+    icon={Phone}
+  />
 );
 
 export default CallButton;

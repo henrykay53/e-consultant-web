@@ -14,12 +14,10 @@ export default defineConfig(({ isSsrBuild }) => ({
       output: isSsrBuild
         ? {}
         : {
-            // Split vendor code so a visitor who only wants the phone number
-            // is not downloading the animation engine and the blog first.
+            // Split vendor code from app code so it caches separately.
             // Skipped for the SSR bundle, where React is external.
             manualChunks: {
               react: ['react', 'react-dom', 'react-router-dom'],
-              motion: ['framer-motion'],
             },
           },
     },

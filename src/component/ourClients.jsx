@@ -53,13 +53,13 @@ const LogoRow = ({ clone = false }) => (
 const OurClients = () => (
   <section className="bg-white section-y border-t border-bone-300">
     <div className="max-w-3xl mx-auto px-4 text-center">
-      <p className="eyebrow text-brass-600">Trusted by</p>
+      <p className="eyebrow text-brass-600">Some of our clients</p>
       <h2 className="mt-3 font-display text-3xl md:text-4xl font-bold leading-tight">
         Estates, banks and hotels across Lagos
       </h2>
       <p className="mt-4 text-ink-soft leading-relaxed">
         Facility managers keep our number because we turn up when we say we
-        will, and because our technicians clear estate security without a fuss.
+        will.
       </p>
     </div>
 

@@ -9,12 +9,13 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataSource = readFileSync(join(root, "src", "data.js"), "utf8");
+const blogSource = readFileSync(join(root, "src", "blogPosts.js"), "utf8");
 
-/** Pulls `id: "..."` values out of a named export block in data.js. */
-const idsFrom = (exportName) => {
-  const start = dataSource.indexOf(`export const ${exportName}`);
+/** Pulls `id: "..."` values out of a named export block in a source file. */
+const idsFrom = (exportName, source = dataSource) => {
+  const start = source.indexOf(`export const ${exportName}`);
   if (start === -1) return [];
-  const rest = dataSource.slice(start);
+  const rest = source.slice(start);
   const end = rest.search(/\nexport const /);
   const block = end === -1 ? rest : rest.slice(0, end);
   return [...block.matchAll(/\bid:\s*(?:"([^"]+)"|slugify\(\s*"([^"]+)")/g)].map(
@@ -31,7 +32,7 @@ const slugify = (s) =>
 
 export const serviceIds = idsFrom("services");
 export const areaIds = idsFrom("serviceAreas");
-export const blogIds = idsFrom("blogPosts").map(slugify);
+export const blogIds = idsFrom("blogPosts", blogSource).map(slugify);
 
 export const staticPaths = [
   "/",

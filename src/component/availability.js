@@ -25,7 +25,7 @@ const toMinutes = (hhmm) => {
 };
 
 /** "08:00" -> "8am", "17:30" -> "5:30pm" */
-export const formatTime = (hhmm) => {
+const formatTime = (hhmm) => {
   const [h, m] = hhmm.split(":").map(Number);
   const suffix = h >= 12 ? "pm" : "am";
   const hour = h % 12 || 12;
@@ -33,7 +33,7 @@ export const formatTime = (hhmm) => {
 };
 
 /** Runs of consecutive open days that share the same hours. */
-export const hourGroups = () => {
+const hourGroups = () => {
   const groups = [];
   for (const day of DAYS) {
     const hours = company.hours[day] ?? null;
@@ -59,7 +59,7 @@ export const hoursSummary = ({ long = false } = {}) =>
     .join(" · ");
 
 /** Current weekday and minutes past midnight in Lagos. */
-export const lagosNow = (date = new Date()) => {
+const lagosNow = (date = new Date()) => {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Africa/Lagos",
     weekday: "short",

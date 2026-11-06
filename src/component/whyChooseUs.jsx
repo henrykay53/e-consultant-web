@@ -1,17 +1,16 @@
-import { EyeOff, Clock3, Baby, FileCheck2, Receipt, RotateCcw } from "lucide-react";
+import { EyeOff, Clock3, Baby, FileCheck2, ClipboardCheck, RotateCcw } from "lucide-react";
 import teamImage from "../assets/images/team.jpg";
-import CallButton from "./callButton";
 
 /**
  * Written for the Island customer specifically: estate access, discretion,
  * short-let turnarounds and paperwork are the objections that actually
- * come up, far more often than price.
+ * come up most often.
  */
 const reasons = [
   {
     icon: EyeOff,
     title: "Discreet by default",
-    body: "Plain vehicles, uniformed technicians, no branding parked outside your gate. Your neighbours don't need to know.",
+    body: "Uniformed technicians who work quietly and keep your job between you and us.",
   },
   {
     icon: Clock3,
@@ -21,22 +20,22 @@ const reasons = [
   {
     icon: Baby,
     title: "Safe around children and pets",
-    body: "Child and pet-safe formulations, with clear re-entry times written down before we leave — not guessed at.",
+    body: "Products and methods chosen with children and pets in mind, and clear re-entry times written down before we leave — not guessed at.",
   },
   {
     icon: FileCheck2,
-    title: "Paperwork your estate accepts",
-    body: "A treatment certificate after every job, which facility managers and short-let platforms routinely ask for.",
+    title: "Registered and accountable",
+    body: "Registered with EHORECON and a member of PECAN, so you know exactly who you're letting in.",
   },
   {
-    icon: Receipt,
-    title: "Priced before we start",
-    body: "A firm figure and a transfer receipt. No surprise additions once the equipment is already in your compound.",
+    icon: ClipboardCheck,
+    title: "Inspected, then quoted",
+    body: "We speak to you, inspect the property, then send a quote for you to agree. No surprises once the equipment is in your compound.",
   },
   {
     icon: RotateCcw,
-    title: "30 days, no argument",
-    body: "If pests return inside the guarantee, we come back and re-treat. You don't pay twice for the same problem.",
+    title: "Clear advice after the job",
+    body: "What we used, when it's safe to go back in, and what to change so pests have less reason to return.",
   },
 ];
 
@@ -67,9 +66,6 @@ const WhyChoose = () => (
             />
           </div>
 
-          <div className="mt-7">
-            <CallButton source="why-choose" label="Talk it through —" />
-          </div>
         </div>
 
         <ul className="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-8">

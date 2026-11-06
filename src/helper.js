@@ -26,4 +26,4 @@ export const trackWhatsApp = (source, params = {}) =>
 
 /** Someone submitted a quote request — the conversion that matters. */
 export const trackLead = (source, params = {}) =>
-  logEvent("generate_lead", { currency: "NGN", source, ...params });
+  logEvent("generate_lead", { source, ...params });

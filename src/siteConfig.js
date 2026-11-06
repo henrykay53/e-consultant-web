@@ -5,7 +5,7 @@
 export const company = {
   name: "E Consultants Global Tiija",
   legalName: "E Consultants Global Tiija LTD",
-  tagline: "Licensed fumigation & pest control across Lagos.",
+  tagline: "Fumigation & pest control across Lagos.",
 
   // The canonical domain. Canonicals, og:url, the sitemap, robots.txt and
   // the structured-data @id all derive from this — never hardcode the host.

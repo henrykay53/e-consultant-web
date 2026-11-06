@@ -10,7 +10,7 @@ import LiveStatus from "./liveStatus";
  */
 const CallBand = ({
   heading = "Talk to a technician, not a call centre",
-  body = "Tell us what you're seeing and we'll tell you what it costs — usually in under two minutes.",
+  body = "Tell us what you're seeing and we'll book an inspection — your quote follows once we've seen it.",
   source = "call-band",
   message,
 }) => (
@@ -24,9 +24,9 @@ const CallBand = ({
       <h2 className="mt-4 text-3xl md:text-4xl font-bold text-white">{heading}</h2>
       <p className="mt-3 text-brand-100/85 max-w-xl mx-auto">{body}</p>
 
-      <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
-        <CallButton source={source} variant="onDark" label="Call" />
+      <div className="mt-7 flex flex-wrap items-center gap-3 justify-center">
         <WhatsAppButton source={source} variant="onDark" message={message} />
+        <CallButton source={source} variant="onDark" />
       </div>
 
       <div className="mt-5 flex justify-center">

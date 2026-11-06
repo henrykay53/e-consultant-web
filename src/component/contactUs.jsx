@@ -1,24 +1,27 @@
-import { Phone, MessageCircle, Mail, MapPin, Clock3, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, Clock3, ShieldCheck } from "lucide-react";
 import Seo from "./seo";
 import PageHeader from "./pageHeader";
 import Form from "./form";
 import LiveStatus from "./liveStatus";
-import { company, telHref, mailHref, waHref } from "../siteConfig";
-import { trackCall, trackEmail, trackWhatsApp } from "../helper";
+import QuoteProcess from "./quoteProcess";
+import { company, mailHref } from "../siteConfig";
+import { trackEmail } from "../helper";
+import CallButton from "./callButton";
+import WhatsAppButton from "./whatsappButton";
 import { hoursSummary } from "./availability";
 
 const Contact = () => (
   <>
     <Seo
       title="Contact Us"
-      description={`Speak to ${company.name} about fumigation in Lagos. Call ${company.phoneDisplay}, message on WhatsApp, or leave your number and we'll ring you back.`}
+      description={`Speak to ${company.name} about fumigation in Lagos. Call us, message on WhatsApp, or leave your number and we'll ring you back.`}
       path="/contact"
     />
 
     <PageHeader
       eyebrow="Get in touch"
       title="One call usually settles it"
-      lede="Tell us the property, the area and what you're seeing. Most people have a firm price inside two minutes."
+      lede="Every quote starts with a call and an inspection. Tell us the property, the area and what you're seeing, and we'll book a technician to come and look."
     >
       <div className="mt-6 flex justify-center">
         <LiveStatus />
@@ -30,37 +33,27 @@ const Contact = () => (
         <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-start">
           <div className="space-y-3">
             {/* Call sits first and largest — it is the action we want. */}
-            <a
-              href={telHref}
-              onClick={() => trackCall("contact-page")}
-              className="relative overflow-hidden flex items-center gap-4 rounded-2xl bg-brand-900 bugs-dark p-6 text-white hover:shadow-2xl hover:shadow-brand-950/30 transition-shadow"
-            >
-              <span className="relative p-3 bg-white/10 border border-white/15 rounded-xl shrink-0">
-                <Phone size={22} />
-              </span>
+            <div className="relative overflow-hidden flex items-center justify-between gap-4 rounded-2xl bg-brand-900 bugs-dark p-6 text-white">
               <span className="relative">
                 <span className="eyebrow text-brass-300 block">Call us</span>
-                <span className="font-display text-2xl font-bold tabular block mt-0.5">
-                  {company.phoneDisplay}
+                <span className="font-display text-2xl font-bold block mt-0.5">
+                  Fastest way to book
                 </span>
               </span>
-            </a>
+              <CallButton source="contact-page" variant="onDark" className="relative" />
+            </div>
 
-            <a
-              href={waHref(`Hi ${company.name}! I'd like a fumigation quote.`)}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackWhatsApp("contact-page")}
-              className="flex items-center gap-4 rounded-2xl bg-bone border border-bone-300 p-5 hover:border-brand-300 hover:bg-white transition-all"
-            >
-              <span className="p-3 bg-whatsapp/10 rounded-xl text-whatsapp shrink-0">
-                <MessageCircle size={21} />
-              </span>
+            <div className="flex items-center justify-between gap-4 rounded-2xl bg-bone border border-bone-300 p-5">
               <span>
                 <span className="font-bold block">WhatsApp</span>
                 <span className="text-sm text-ink-soft">Send photos of the problem</span>
               </span>
-            </a>
+              <WhatsAppButton
+                source="contact-page"
+                size="md"
+                message={`Hi ${company.name}! I'd like to book a call and inspection for fumigation.`}
+              />
+            </div>
 
             <a
               href={mailHref}
@@ -102,7 +95,7 @@ const Contact = () => (
 
               <p className="flex items-center gap-2.5 text-sm font-medium text-verified">
                 <ShieldCheck size={17} className="shrink-0" aria-hidden="true" />
-                Licensed, insured &amp; CAC registered
+                CAC registered · EHORECON registered · PECAN member
               </p>
             </div>
           </div>
@@ -110,7 +103,7 @@ const Contact = () => (
           <div>
             <h2 className="text-3xl font-bold">Or leave it with us</h2>
             <p className="mt-2 text-ink-soft">
-              Fill this in and we&apos;ll come back to you with a price. It also lands
+              Fill this in and we&apos;ll call you to book an inspection. It also lands
               on WhatsApp so nothing gets lost.
             </p>
             <div className="mt-6">
@@ -135,6 +128,8 @@ const Contact = () => (
         )}
       </div>
     </section>
+
+    <QuoteProcess />
   </>
 );
 

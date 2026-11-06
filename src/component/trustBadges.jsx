@@ -13,18 +13,18 @@ const credentials = [
   },
   {
     icon: ShieldCheck,
-    title: "Licensed & insured",
-    body: "Regulator-approved chemicals only, with liability cover on every job.",
+    title: "EHORECON registered",
+    body: "Registered with the Environmental Health Officers Registration Council of Nigeria.",
   },
   {
     icon: Building2,
-    title: "Estate-approved",
-    body: "Cleared to work in gated estates across Lekki, Ikoyi and Victoria Island.",
+    title: "PECAN member",
+    body: "A member of the Pest Control Association of Nigeria.",
   },
   {
     icon: HeartHandshake,
-    title: `${yearsOperating} years, same team`,
-    body: "Trained in-house since 2000. No day-labour subcontractors in your home.",
+    title: `${yearsOperating} years in operation`,
+    body: "Our technicians are trained in-house. No day-labour subcontractors in your home.",
   },
 ];
 
@@ -32,7 +32,7 @@ const TrustBadges = () => (
   <section className="bg-white border-y border-bone-300">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-14">
       <div className="text-center">
-        <p className="eyebrow text-brass-600">Why people let us in</p>
+        <h2 className="eyebrow font-sans text-brass-600">Why people let us in</h2>
         <div className="rule-brass w-24 mx-auto mt-3" />
       </div>
 

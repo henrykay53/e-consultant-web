@@ -29,7 +29,11 @@
   --color-brass-100: #F7EBD4;
   --color-brass-300: #E3C88A;
   --color-brass-500: #B8873F;
-  --color-brass-600: #9A6E2E;
+  --color-brass-600: #8A6227; /* darkened to pass 4.5:1 on bone */
+
+  /* --- Urgent: form errors and required markers ----------- */
+  --color-urgent-600: #B42318;
+  --color-urgent-700: #912018;
 
   /* --- Warm neutrals --------------------------------------- */
   --color-bone:      #FAF6F2;
@@ -42,7 +46,6 @@
 
   /* --- Functional only: verified / safe --------------------- */
   --color-verified:  #2E7D4F;
-  --color-whatsapp:  #25D366;
 
   --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -216,4 +219,15 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Expanding ring behind the round call and WhatsApp buttons. */
+@keyframes round-pulse {
+  0% { opacity: 0; transform: scale(1); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  10% { opacity: 1; }
+  50%, 100% { opacity: 0; transform: scale(1.75); }
+}
+.round-pulse { animation: round-pulse 2.4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .round-pulse { animation: none; opacity: 0; }
 }
