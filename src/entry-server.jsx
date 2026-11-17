@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { StrictMode, Suspense } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import { Routes, Route } from "react-router-dom";
@@ -26,11 +26,15 @@ export async function render(url) {
       <HelmetProvider context={helmetContext}>
         <StaticRouter location={url}>
           <AppShell>
-            <Routes>
-              {resolved.map(({ path, Component }) => (
-                <Route key={path} path={path} element={<Component />} />
-              ))}
-            </Routes>
+            {/* Mirrors the <Suspense> in App.jsx so the markup matches
+                exactly when the browser hydrates it. */}
+            <Suspense fallback={null}>
+              <Routes>
+                {resolved.map(({ path, Component }) => (
+                  <Route key={path} path={path} element={<Component />} />
+                ))}
+              </Routes>
+            </Suspense>
           </AppShell>
         </StaticRouter>
       </HelmetProvider>

@@ -1,0 +1,22 @@
+# Security and caching headers, applied by Netlify to every response.
+#
+# Content-Security-Policy: only this site, Google Analytics (GA4) and,
+# for a future map embed on the Contact page, Google Maps may load.
+# There are no inline scripts (GA starts from /ga-init.js), so inline script
+# injection is blocked. 'unsafe-inline' in style-src is needed for React's
+# style attributes. If you add a new third-party script, widget or embed,
+# add its host here or the browser will block it.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Vite gives every built file a content hash, so it can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font files are not hashed: rename the file if you ever replace one.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

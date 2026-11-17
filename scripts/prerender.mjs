@@ -38,6 +38,20 @@ const template = readFileSync(join(distDir, "index.html"), "utf8");
 // 404 that Search Console flags and that can get junk URLs indexed.
 const targets = [...routePaths, "/404"];
 
+// Search results cut titles at about 60 characters and descriptions at
+// about 155. Over-long ones are flagged here so they get caught at build
+// time rather than in the next SEO audit. Warnings only; the build continues.
+const decode = (t) =>
+  t.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
+const seoWarnings = [];
+const checkSeo = (route, head) => {
+  const title = decode(head.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? "");
+  const desc = decode(head.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/)?.[1] ?? "");
+  if (title.length > 60) seoWarnings.push(`${route}: title is ${title.length} chars`);
+  if (!desc) seoWarnings.push(`${route}: missing meta description`);
+  else if (desc.length > 155) seoWarnings.push(`${route}: description is ${desc.length} chars`);
+};
+
 let ok = 0;
 for (const route of targets) {
   try {
@@ -56,6 +70,8 @@ for (const route of targets) {
       '<div id="root"></div>',
       `<div id="root">${html}</div>`
     );
+
+    if (route !== "/404") checkSeo(route, head || "");
 
     if (head) {
       // Helmet's tags win over the defaults already in the template.
@@ -87,3 +103,4 @@ for (const route of targets) {
 rmSync(join(root, "dist-ssr"), { recursive: true, force: true });
 
 console.log(`[prerender] ${ok}/${targets.length} pages written (incl. 404.html)`);
+for (const w of seoWarnings) console.warn(`[prerender] SEO warning: ${w}`);

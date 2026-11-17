@@ -13,7 +13,7 @@ const Home = () => (
   <>
     <Seo
       title={null}
-      description={`Specialist bed bug treatment and pest control across Lagos Island and Mainland. Bed bugs, termites, rodents, snakes and cockroaches cleared discreetly. Inspection first, then a quote you agree.`}
+      description="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us."
       path="/"
     />
 

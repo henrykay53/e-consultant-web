@@ -50,7 +50,7 @@ const BlogDetail = () => {
   return (
     <>
       <Seo
-        title={post.title}
+        title={post.seoTitle || post.title}
         description={post.excerpt}
         path={`/blog/${post.id}`}
         image={post.image}

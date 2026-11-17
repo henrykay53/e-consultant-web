@@ -1,13 +1,21 @@
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { Helmet } from "react-helmet-async";
+import { absoluteUrl } from "../siteConfig";
 
 /**
  * Every interior page opens the same way: brass eyebrow, serif headline,
  * bone ground with the bug texture behind it. Keeps the pages reading as
  * one site rather than a set of separately-built templates.
+ *
+ * `kicker` puts a short keyword line (e.g. "Pest control services in Lagos")
+ * inside the <h1>, styled like the eyebrow, so the page's main heading
+ * states its search topic without losing the editorial headline.
+ * It replaces `eyebrow` when both are given.
  */
 const PageHeader = ({
   eyebrow,
+  kicker,
   title,
   lede,
   breadcrumbs = [],
@@ -42,9 +50,29 @@ const PageHeader = ({
         </nav>
       )}
 
-      {eyebrow && <p className="eyebrow text-brass-600">{eyebrow}</p>}
+      {breadcrumbs.length > 0 && (
+        <Helmet>
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [{ label: "Home", to: "/" }, ...breadcrumbs].map((crumb, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: crumb.label,
+                ...(crumb.to && { item: absoluteUrl(crumb.to) }),
+              })),
+            })}
+          </script>
+        </Helmet>
+      )}
 
-      <h1 className="mt-3 text-4xl md:text-5xl font-bold leading-[1.05]">
+      {eyebrow && !kicker && <p className="eyebrow text-brass-600">{eyebrow}</p>}
+
+      <h1 className={`${kicker ? "" : "mt-3 "}text-4xl md:text-5xl font-bold leading-[1.05]`}>
+        {kicker && (
+          <span className="block eyebrow font-sans text-brass-600 mb-3">{kicker}</span>
+        )}
         {title}
       </h1>
 

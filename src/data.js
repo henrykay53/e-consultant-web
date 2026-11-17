@@ -19,9 +19,9 @@ export const services = [
     short: "A two-treatment programme that covers the whole room, timed to the hatch cycle and checked before we sign off.",
     details:
       "Bed bug treatment is the work we are best known for. Bed bugs hide in seams, joints and cracks, not just mattresses, and their eggs survive a single spray. So we treat the whole room system — frame, furniture, skirting and soft furnishings — twice, then come back to confirm they're gone.",
-    metaTitle: "Bed Bug Treatment in Lagos | Specialist Two-Visit Protocol",
+    metaTitle: "Bed Bug Treatment in Lagos",
     metaDescription:
-      "Specialist bed bug treatment for Lagos homes, short-lets, hotels and hostels. Room-by-room inspection, two treatments timed to the hatch cycle and a final check. Call to book an inspection.",
+      "Specialist bed bug treatment in Lagos for homes, short-lets and hotels: room-by-room inspection, two treatments timed to the hatch cycle, a final check.",
     highlights: [
       { icon: "search", title: "Every room checked", body: "Bed, frame, furniture, skirting and the rooms next door — not just the mattress." },
       { icon: "layers", title: "Two treatments", body: "The second, 10–14 days later, catches the bugs that hatch from eggs the first one couldn't reach." },
@@ -96,9 +96,9 @@ export const services = [
     short: "Common in new Lekki and Ajah builds, where untreated fill soil brings them in with the foundation.",
     details:
       "Thorough termite inspection, then soil treatment or baiting matched to the species. We protect the structure before the damage becomes a building bill.",
-    metaTitle: "Termite Treatment & Control in Lagos | Soil Treatment & Baiting",
+    metaTitle: "Termite Control in Lagos",
     metaDescription:
-      "Termite treatment in Lagos. Inspection, soil barrier treatment, baiting systems and pre-construction anti-termite treatment. Book an inspection.",
+      "Termite control in Lagos: inspection, soil barrier treatment, baiting systems and pre-construction anti-termite treatment. Book an inspection.",
     signs: [
       "Mud tubes running up foundations, walls or pillars",
       "Winged swarmers or discarded wings near windows after rain",
@@ -132,7 +132,7 @@ export const services = [
     short: "Trapping alone rarely solves it. We seal the entry points so they can't simply come back.",
     details:
       "Removal, proofing and hygiene advice to stop them coming back. Trapping alone rarely solves a rodent problem; sealing the entry points does.",
-    metaTitle: "Rodent & Rat Control in Lagos | Removal and Proofing",
+    metaTitle: "Rat & Rodent Control in Lagos",
     metaDescription:
       "Rat and rodent control for Lagos homes and businesses. Trapping, secure baiting, entry-point proofing and sanitation advice. Book an inspection.",
     signs: [
@@ -169,9 +169,9 @@ export const services = [
     short: "Snakes and lizards come for cover and food. We take away both and close the way in.",
     details:
       "Snakes and other reptiles come into a compound for cover, water and food — usually rodents. We find what is drawing them in, treat the perimeter, and seal the gaps they use to get inside.",
-    metaTitle: "Snake & Reptile Control in Lagos | Compound Treatment & Proofing",
+    metaTitle: "Snake Removal & Control Lagos",
     metaDescription:
-      "Snake and reptile control for Lagos homes, estates and businesses. Compound inspection, perimeter treatment, entry-point proofing and rodent control. Call to book an inspection.",
+      "Snake removal and control for Lagos homes and estates: compound inspection, perimeter treatment, entry-point proofing and rodent control.",
     signs: [
       "Snakes seen in the compound, garden, drains or soakaway",
       "Shed snake skins near walls, bushes, stored materials or the roof",
@@ -205,9 +205,9 @@ export const services = [
     short: "The one that embarrasses you in front of guests. Cleared discreetly, kitchen and drains included.",
     details:
       "Thorough inspection, targeted gel baiting and residual spraying, a follow-up visit, and prevention advice. Options suited to homes with children and pets.",
-    metaTitle: "Cockroach Control in Lagos | Gel Baiting & Drain Treatment",
+    metaTitle: "Cockroach Control in Lagos",
     metaDescription:
-      "Professional cockroach control for Lagos homes, restaurants and offices. Gel baiting, residual and drain treatment, with a follow-up visit. Call to book an inspection today.",
+      "Cockroach control in Lagos for homes, restaurants and offices: gel baiting, residual and drain treatment, plus a follow-up visit. Book an inspection.",
     signs: [
       "Droppings that look like coarse black pepper along skirting boards and inside cupboards",
       "A musty, oily smell in the kitchen that does not clear with cleaning",
@@ -241,9 +241,9 @@ export const services = [
     short: "Whole-property treatment before you move in, after a build, or on a schedule for commercial premises.",
     details:
       "Whole-property treatment for the common household pests in one visit, with clear safety steps for people, pets and plants. A good choice before moving in, after a build, or on a schedule for commercial premises.",
-    metaTitle: "Home & Office Fumigation in Lagos | Whole-Property Treatment",
+    metaTitle: "Fumigation Services in Lagos",
     metaDescription:
-      "Detailed fumigation for Lagos homes, offices, schools and warehouses. Whole-property treatment with clear re-entry guidance in writing.",
+      "Fumigation services in Lagos for homes, offices, schools and warehouses. Whole-property treatment, with clear re-entry guidance in writing.",
     signs: [
       "You are moving into a property and want a clean slate before furniture arrives",
       "Building work has just finished and dust has driven pests into the structure",
@@ -283,9 +283,9 @@ export const services = [
     short: "Fumigation removes the pests. Cleaning removes what attracted them in the first place.",
     details:
       "Fumigation removes the pests; cleaning removes what attracted them. Deep cleaning and sanitisation for homes and offices, including homes with pets.",
-    metaTitle: "Deep Cleaning & Sanitisation Services in Lagos",
+    metaTitle: "Post-Fumigation Cleaning Lagos",
     metaDescription:
-      "Post-fumigation deep cleaning and sanitisation for Lagos homes and offices. Removes residue, droppings and the food sources that attract pests back.",
+      "Post-fumigation cleaning in Lagos for homes and offices. Removes residue, droppings and the food sources that draw pests back.",
     signs: [
       "A property has just been fumigated and needs residue and droppings cleared",
       "A move-in or move-out clean is needed",

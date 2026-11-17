@@ -8,28 +8,29 @@
     <!-- Default SEO. Per-route tags are set by <Seo> and baked into each
          page at build time by scripts/prerender.mjs, because social
          crawlers do not execute JavaScript. -->
-    <title>Fumigation &amp; Pest Control in Lagos | E Consultants Global Tiija</title>
-    <meta name="description" content="Specialist bed bug treatment and pest control in Lagos. Bed bugs, termites, rodents, snakes and cockroaches cleared properly, with inspection first and a quote you agree." />
+    <title>Pest Control &amp; Fumigation Lagos | E Consultants Global Tiija</title>
+    <meta name="description" content="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us." />
     <link rel="canonical" href="https://econsultantsglobaltiija.com.ng/" />
 
     <link rel="icon" type="image/png" href="/logo/logo.png" />
     <link rel="apple-touch-icon" href="/logo/logo.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" />
+    <!-- Self-hosted fonts (see src/index.css). Preloaded so they usually
+         arrive before first paint and the text never swaps visibly. -->
+    <link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content="E Consultants Global Tiija" />
-    <meta property="og:title" content="Fumigation &amp; Pest Control in Lagos | E Consultants Global Tiija" />
-    <meta property="og:description" content="Specialist bed bug treatment and pest control in Lagos. Inspection first and written re-entry times." />
+    <meta property="og:title" content="Pest Control &amp; Fumigation Lagos | E Consultants Global Tiija" />
+    <meta property="og:description" content="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us." />
     <meta property="og:image" content="https://econsultantsglobaltiija.com.ng/images/social-preview.jpg" />
     <meta property="og:url" content="https://econsultantsglobaltiija.com.ng/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_NG" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fumigation &amp; Pest Control in Lagos | E Consultants Global Tiija" />
-    <meta name="twitter:description" content="Specialist bed bug treatment and pest control in Lagos. Inspection first and written re-entry times." />
+    <meta name="twitter:title" content="Pest Control &amp; Fumigation Lagos | E Consultants Global Tiija" />
+    <meta name="twitter:description" content="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us." />
     <meta name="twitter:image" content="https://econsultantsglobaltiija.com.ng/images/social-preview.jpg" />
 
     <!-- Business structured data (PestControlService) is generated from
@@ -37,13 +38,7 @@
          scripts/prerender.mjs — it is not hand-written here, so the phone,
          address and hours cannot drift from the Google Business Profile. -->
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PEN5VGLJFT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-PEN5VGLJFT');
-    </script>
+    <script defer src="/ga-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

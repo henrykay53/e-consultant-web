@@ -9,6 +9,18 @@ import { company, absoluteUrl } from "../siteConfig";
  * prerenders every route to static HTML (see scripts/prerender.mjs). Without
  * that step, shared links show the homepage title on every page.
  */
+// Google truncates titles at roughly 60 characters. The brand suffix is only
+// added when it fits; otherwise the page's own keyword title stands alone
+// rather than being cut off mid-word in search results.
+const TITLE_LIMIT = 60;
+const DEFAULT_TITLE = "Pest Control & Fumigation Lagos";
+
+const pageTitle = (title) => {
+  const base = title || DEFAULT_TITLE;
+  const branded = `${base} | ${company.name}`;
+  return branded.length <= TITLE_LIMIT ? branded : base;
+};
+
 const Seo = ({
   title,
   description,
@@ -21,9 +33,7 @@ const Seo = ({
 }) => {
   const url = absoluteUrl(path);
   const imageUrl = image.startsWith("http") ? image : absoluteUrl(image);
-  const fullTitle = title
-    ? `${title} | ${company.name}`
-    : `Fumigation & Pest Control in Lagos | ${company.name}`;
+  const fullTitle = pageTitle(title);
 
   return (
     <Helmet prioritizeSeoTags>

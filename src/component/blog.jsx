@@ -101,13 +101,13 @@ const BlogList = () => {
   return (
     <>
       <Seo
-        title="Pest Control Guides for Lagos Homes"
-        description="Practical, sourced pest control guides for Lagos homes, estates, short-lets and businesses: bed bugs, rodents and Lassa fever, snakes, cockroaches, termites and safe treatment."
+        title="Pest Control Guides for Lagos"
+        description="Practical, sourced pest control guides for Lagos homes and businesses: bed bugs, rats and Lassa fever, snakes, cockroaches, termites and safe treatment."
         path="/blog"
       />
 
       <PageHeader
-        eyebrow="Guides"
+        kicker="Pest control guides"
         title="Pest control, explained properly"
         lede="Practical guides for Lagos homes, estates and short-lets, based on public-health and university research, with every source listed."
       />

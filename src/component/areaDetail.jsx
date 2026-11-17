@@ -10,6 +10,12 @@ import LiveStatus from "./liveStatus";
 import { serviceAreas, services, locationLabels } from "../data";
 import { company, absoluteUrl } from "../siteConfig";
 
+// Search results show about 155 characters of a description. The
+// inspection line is added only when it fits after the area's own blurb.
+const INSPECTION_LINE = "Inspection first, then a quote you agree.";
+const metaDescription = (blurb) =>
+  `${blurb} ${INSPECTION_LINE}`.length <= 155 ? `${blurb} ${INSPECTION_LINE}` : blurb;
+
 const AreaDetail = () => {
   const { id } = useParams();
   const area = serviceAreas.find((a) => a.id === id);
@@ -32,7 +38,7 @@ const AreaDetail = () => {
     <>
       <Seo
         title={`Fumigation in ${area.name}, Lagos`}
-        description={`${area.blurb} Inspection first, then a quote you agree.`}
+        description={metaDescription(area.blurb)}
         path={`/areas/${area.id}`}
         schema={schema}
       />
@@ -124,7 +130,7 @@ const AreaDetail = () => {
 
       <section className="bg-bone section-y">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-xl font-bold">Other areas we cover</h2>
+          <h2 className="font-display text-xl font-bold">Pest control beyond {area.name}</h2>
           <div className="mt-5 flex flex-wrap gap-2">
             {serviceAreas
               .filter((a) => a.id !== area.id)

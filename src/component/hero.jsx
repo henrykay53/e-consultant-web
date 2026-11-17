@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck, BadgeCheck, Award, EyeOff } from "lucide-react";
-import { professionalImg } from "../assets/images";
+import { professionalImg, professionalSmallImg } from "../assets/images";
 import { company, yearsOperating } from "../siteConfig";
 import CallButton from "./callButton";
 import WhatsAppButton from "./whatsappButton";
@@ -20,15 +20,20 @@ const Hero = () => (
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-16 lg:pb-20">
       <div className="grid lg:grid-cols-[1.05fr_0.95fr] items-center gap-10 lg:gap-14">
         <div>
-          <p className="inline-flex items-center gap-2 eyebrow text-brand-700 bg-brand-100 border border-brand-200 rounded-full px-3.5 py-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-600" aria-hidden="true" />
-            Lekki · Victoria Island · Ikoyi · Ajah
-          </p>
-
-          <h1 className="mt-5 text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4.1rem] font-bold text-ink">
-            Pests gone.
-            <br />
-            <span className="text-brand-600">Quietly and properly.</span>
+          {/* The pill is the first line of the <h1>, so the page's main
+              heading states what we do and where, for search engines and
+              screen readers, ahead of the headline itself. */}
+          <h1 className="text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4.1rem] font-bold text-ink">
+            <span className="inline-flex items-center gap-2 eyebrow font-sans leading-normal text-brand-700 bg-brand-100 border border-brand-200 rounded-full px-3.5 py-1.5 mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-600" aria-hidden="true" />
+              Pest control &amp; fumigation in Lagos
+            </span>
+            <span className="sr-only">: </span>
+            <span className="block">
+              Pests gone.
+              <br />
+              <span className="text-brand-600">Quietly and properly.</span>
+            </span>
           </h1>
 
           <p className="mt-6 text-lg text-ink-soft max-w-xl leading-relaxed">
@@ -61,10 +66,11 @@ const Hero = () => (
           <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-brand-950/25 border-4 border-white">
             <img
               src={professionalImg}
+              srcSet={`${professionalSmallImg} 640w, ${professionalImg} 825w`}
+              sizes="(min-width: 1024px) 560px, 100vw"
               alt="E Consultants technician in protective equipment treating a property in Lagos"
               width="900"
               height="1100"
-              fetchpriority="high"
               className="w-full h-[380px] sm:h-[460px] lg:h-[520px] object-cover"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/55 to-transparent p-5 pt-16">

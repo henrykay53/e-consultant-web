@@ -210,6 +210,7 @@ Keep a record of when the room was treated, so you can answer guests' questions 
   {
     id: "rats-lassa-fever-and-your-home",
     title: "Rats, Lassa Fever and Your Home: What Every Lagos Household Should Know",
+    seoTitle: "Rats and Lassa Fever: What Lagos Households Should Know",
     date: "2026-11-06",
     ...TEAM,
     excerpt:
@@ -253,6 +254,7 @@ If you keep finding droppings after sealing and trapping, there's an entry point
   {
     id: "snakes-around-the-compound",
     title: "Snakes Around the Compound: Prevention and Snakebite First Aid",
+    seoTitle: "Snakes Around the Compound: Prevention and First Aid",
     date: "2026-11-06",
     ...TEAM,
     excerpt:

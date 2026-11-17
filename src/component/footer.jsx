@@ -40,7 +40,7 @@ const Footer = () => {
             <div className="flex items-center gap-2.5">
               <img
                 src="/logo/logo.png"
-                alt=""
+                alt={`${company.name} logo`}
                 width="40"
                 height="40"
                 className="w-9 h-9 object-contain"
@@ -88,8 +88,8 @@ const Footer = () => {
             )}
           </div>
 
-          <div>
-            <h2 className="font-display text-white font-bold mb-4">Our services</h2>
+          <nav aria-labelledby="footer-services">
+            <p id="footer-services" className="font-display text-white font-bold mb-4">Our services</p>
             <ul className="space-y-2.5 text-sm">
               {services.map((s) => (
                 <li key={s.id}>
@@ -102,10 +102,10 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h2 className="font-display text-white font-bold mb-4">Areas</h2>
+          <nav aria-labelledby="footer-areas">
+            <p id="footer-areas" className="font-display text-white font-bold mb-4">Areas</p>
             <ul className="space-y-2.5 text-sm">
               {serviceAreas.slice(0, 6).map((a) => (
                 <li key={a.id}>
@@ -126,10 +126,10 @@ const Footer = () => {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           <div>
-            <h2 className="font-display text-white font-bold mb-4">Get in touch</h2>
+            <p className="font-display text-white font-bold mb-4">Get in touch</p>
             <ul className="space-y-3.5 text-sm">
               <li>
                 <div className="flex items-center gap-3">
@@ -165,7 +165,7 @@ const Footer = () => {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
           <p>
-            © {new Date().getFullYear()} {company.legalName} — All rights reserved.
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {company.legalName} — All rights reserved.
           </p>
           <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {quickLinks.map((l) => (

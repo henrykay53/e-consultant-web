@@ -15,54 +15,54 @@ const DURATION = 1400;
 
 const CounterItem = ({ icon: Icon, label, value, suffix }) => {
   const ref = useRef(null);
-  const [inView, setInView] = useState(false);
 
-  // Start counting once 40% of the row is on screen, then stop watching.
+  // Starts at the real figure on the server and in the browser alike, so
+  // the prerendered HTML hydrates without a mismatch and crawlers see the
+  // number. If the row is off screen when the page loads, it is quietly
+  // reset to zero and counts up when scrolled into view. If it is already
+  // visible (or motion is reduced), it simply stays put.
+  const [count, setCount] = useState(value);
+
   useEffect(() => {
     const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) return setInView(true);
+    if (!el || !("IntersectionObserver" in window)) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    let frame;
+    let armed = false;
+
+    const animate = () => {
+      const start = performance.now();
+      // Eased by elapsed time rather than a fixed step, so every counter
+      // finishes together regardless of how large its number is.
+      const tick = (now) => {
+        const progress = Math.min((now - start) / DURATION, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(value * eased));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
+        if (!entry.isIntersecting && !armed) {
+          armed = true;
+          setCount(0);
+        } else if (entry.isIntersecting) {
           io.disconnect();
+          if (armed) animate();
         }
       },
       { threshold: 0.4 }
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
-  // Server-rendered output carries the real figure, so the numbers are in
-  // the prerendered HTML for crawlers and for anyone without JavaScript.
-  // The browser starts from zero and counts up when the row scrolls in.
-  const [count, setCount] = useState(() =>
-    typeof window === "undefined" ? value : 0
-  );
-
-  useEffect(() => {
-    if (!inView) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(value);
-      return undefined;
-    }
-
-    let frame;
-    const start = performance.now();
-
-    // Eased by elapsed time rather than a fixed step, so every counter
-    // finishes together regardless of how large its number is.
-    const tick = (now) => {
-      const progress = Math.min((now - start) / DURATION, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(value * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
     };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, value]);
+  }, [value]);
 
   return (
     <div

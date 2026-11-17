@@ -1,5 +1,50 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   Fonts: self-hosted (Latin subset only), preloaded in index.html.
+   Loading from Google Fonts cost a render-blocking stylesheet plus
+   two extra connections on every first visit.
+
+   The "Fallback" faces are local fonts resized to the metrics of
+   the web fonts, so text keeps the same footprint while the real
+   font loads and does not jump when it swaps in (layout shift).
+   --------------------------------------------------------------- */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-latin.woff2") format("woff2-variations"),
+    url("/fonts/fraunces-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/public-sans-latin.woff2") format("woff2-variations"),
+    url("/fonts/public-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia"), local("Noto Serif"), local("DejaVu Serif");
+  size-adjust: 97%;
+  ascent-override: 101%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Public Sans Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
+  size-adjust: 102%;
+  ascent-override: 93%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 /* ===============================================================
    E CONSULTANTS GLOBAL TIIJA — DESIGN SYSTEM
    "Seal & Certificate"
@@ -47,8 +92,8 @@
   /* --- Functional only: verified / safe --------------------- */
   --color-verified:  #2E7D4F;
 
-  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
-  --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", "Public Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @layer base {

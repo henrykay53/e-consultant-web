@@ -49,12 +49,12 @@ const Areas = () => {
     <>
       <Seo
         title="Areas We Cover in Lagos"
-        description="Fumigation and pest control across Lekki, Victoria Island, Ikoyi, Ajah, Ikeja, Yaba, Surulere and Gbagada. Same-day inspection slots on the Island, scheduled runs to the Mainland."
+        description="Fumigation and pest control in Lekki, VI, Ikoyi, Ajah, Ikeja, Yaba, Surulere and Gbagada. Island visits often same day; Mainland on a set schedule."
         path="/areas"
       />
 
       <PageHeader
-        eyebrow="Where we work"
+        kicker="Fumigation and pest control areas in Lagos"
         title="Island first, Mainland daily"
         lede="Our vans are based on the Lekki–Epe axis, so Island bookings usually get a same-day slot. We cross the bridges on scheduled runs — book a day ahead and we'll fix a time window."
       />

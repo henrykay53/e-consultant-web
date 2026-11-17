@@ -98,7 +98,7 @@ const ServiceDetail = () => {
         align="left"
         breadcrumbs={[{ label: "Services", to: "/services" }, { label: service.title }]}
         eyebrow={service.featured ? "Our specialist service" : "Treatment"}
-        title={service.title}
+        title={`${service.title} in Lagos`}
         lede={service.details}
       >
         <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -151,7 +151,7 @@ const ServiceDetail = () => {
 
             {service.includes?.length > 0 && (
               <>
-                <h2 className="mt-12 text-2xl font-bold">What the treatment includes</h2>
+                <h2 className="mt-12 text-2xl font-bold">What&apos;s included in {service.title.toLowerCase()}</h2>
                 <ul className="mt-5 grid sm:grid-cols-2 gap-3">
                   {service.includes.map((item) => (
                     <li
@@ -167,7 +167,7 @@ const ServiceDetail = () => {
             )}
 
             <h2 className="mt-12 text-2xl font-bold">
-              {service.protocol ? `Our ${shortName} protocol` : "How it works"}
+              {service.protocol ? `Our ${shortName} protocol` : `How ${service.title.toLowerCase()} works`}
             </h2>
             <ol className="mt-6 space-y-6">
               {process.map(([title, body], i) => (
@@ -203,7 +203,7 @@ const ServiceDetail = () => {
               </div>
             )}
 
-            <h2 className="mt-12 text-2xl font-bold">Common questions</h2>
+            <h2 className="mt-12 text-2xl font-bold">Questions about {service.title.toLowerCase()}</h2>
             <div className="mt-5 rounded-2xl border border-bone-300 bg-bone divide-y divide-bone-300 overflow-hidden">
               {faqs.map(({ q, a }) => (
                 <details key={q} className="group p-5">
@@ -222,7 +222,7 @@ const ServiceDetail = () => {
           </div>
 
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-2xl font-bold">Book a call and inspection</h2>
+            <h2 className="text-2xl font-bold">Book an inspection for {service.title.toLowerCase()}</h2>
             <p className="mt-2 text-sm text-ink-muted">
               Two minutes. Or ring us — it&apos;s usually faster.
             </p>

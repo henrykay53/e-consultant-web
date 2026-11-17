@@ -10,13 +10,13 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Fumigation &amp; Pest Control Services in Lagos"
-        description="Specialist bed bug treatment, plus termite treatment, rodent removal, snake and reptile control, cockroach control and whole-property fumigation across Lagos. Inspection first, by uniformed technicians trained in-house."
+        title="Pest Control Services in Lagos"
+        description="Pest control services in Lagos: specialist bed bug treatment, plus termites, rodents, snakes, cockroaches and full fumigation. Inspection first, always."
         path="/services"
       />
 
       <PageHeader
-        eyebrow="What we treat"
+        kicker="Pest control services in Lagos"
         title="Every treatment starts with an inspection"
         lede={`${company.name} treats homes, estates, short-lets, offices, schools and warehouses across Lagos. Pick what you're seeing below, or call and we'll identify it for you.`}
       />

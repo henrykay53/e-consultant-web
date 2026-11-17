@@ -1,5 +1,5 @@
 import { EyeOff, Clock3, Baby, FileCheck2, ClipboardCheck, RotateCcw } from "lucide-react";
-import teamImage from "../assets/images/team.jpg";
+import teamImage from "../assets/images/team.webp";
 
 /**
  * Written for the Island customer specifically: estate access, discretion,
