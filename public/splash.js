@@ -3,14 +3,14 @@
 // public/_headers only allows scripts from this site, so an inline
 // <script> is blocked in production and the splash would never clear.
 // Flicker while the page loads, open the wings once it's ready, then
-// lift away as the site fades up underneath: about half a second in all
+// lift away as the site fades up underneath: about 0.7 seconds in all
 // (MIN_MS + OPEN_MS + FADE_MS) on a normal load, never longer than MAX_MS.
 (function () {
   var el = document.getElementById("splash");
   if (!el) return;
   var root = document.documentElement;
   root.classList.add("splash-lock");
-  var MIN_MS = 200, MAX_MS = 6000, OPEN_MS = 180, FADE_MS = 120;
+  var MIN_MS = 300, MAX_MS = 6000, OPEN_MS = 240, FADE_MS = 160;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var start = Date.now(), done = false;
   function finish() {
