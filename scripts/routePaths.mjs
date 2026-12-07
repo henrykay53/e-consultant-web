@@ -46,6 +46,6 @@ export const staticPaths = [
 export const routePaths = [
   ...staticPaths,
   // Services have no pages of their own: they are sections of /services.
-  ...areaIds.map((id) => `/areas/${id}`),
+  // Areas have no pages of their own: they are sections of /areas.
   ...blogIds.map((id) => `/blog/${id}`),
 ];
