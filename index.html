@@ -55,7 +55,10 @@
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         background: radial-gradient(120% 85% at 50% 40%, #FDFAF6 0%, #F4EDE6 62%, #E9DED4 100%);
         transition: opacity .15s var(--sp-out), visibility .15s;
+        /* Failsafe: if splash.js never runs, get out of the way anyway. */
+        animation: sp-failsafe .3s ease 6s forwards;
       }
+      @keyframes sp-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
       #splash svg { width: 184px; height: 184px; overflow: visible; }
       #splash svg, #splash .sp-word { will-change: transform, opacity; }
 
@@ -187,40 +190,7 @@
       </svg>
       <div class="sp-word"><b>E Consultants</b><span>GLOBAL TIIJA LTD</span><div class="sp-line"><i></i></div></div>
     </div>
-    <script>
-      // Flicker while the page loads, open the wings once it's ready, then
-      // lift away as the site fades up underneath: about half a second in all
-      // (MIN_MS + OPEN_MS + FADE_MS) on a normal load, never longer than MAX_MS.
-      (function () {
-        var el = document.getElementById("splash");
-        if (!el) return;
-        var root = document.documentElement;
-        root.classList.add("splash-lock");
-        var MIN_MS = 200, MAX_MS = 6000, OPEN_MS = 180, FADE_MS = 120;
-        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var start = Date.now(), done = false;
-        function finish() {
-          if (done) return;
-          done = true;
-          setTimeout(function () {
-            el.classList.add("is-open");
-            setTimeout(function () {
-              root.classList.add("splash-reveal");
-              el.classList.add("is-leaving");
-              void root.offsetWidth; // commit the transition before unlocking
-              root.classList.remove("splash-lock");
-              setTimeout(function () {
-                el.remove();
-                root.classList.remove("splash-reveal", "splash-lock");
-              }, reduce ? 0 : FADE_MS + 40);
-            }, reduce ? 60 : OPEN_MS);
-          }, Math.max(0, (reduce ? 200 : MIN_MS) - (Date.now() - start)));
-        }
-        if (document.readyState === "complete") finish();
-        else window.addEventListener("load", finish);
-        setTimeout(finish, MAX_MS);
-      })();
-    </script>
+    <script src="/splash.js"></script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
