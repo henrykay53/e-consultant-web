@@ -37,8 +37,8 @@ const Hero = () => (
           </h1>
 
           <p className="mt-6 text-lg text-ink-soft max-w-xl leading-relaxed">
-            Specialist bed bug treatment, plus termite, rodent and snake
-            control, for homes, estates, short-lets and businesses across
+            Specialist bed bug treatment from ₦250,000 and general
+            fumigation from ₦100,000, for homes, estates, short-lets and businesses across
             Lagos Island and the Mainland. Every job is done by our own
             uniformed technicians, trained in-house.
           </p>
@@ -96,7 +96,7 @@ const Hero = () => (
       <p className="mt-14 lg:mt-16 text-center text-sm text-ink-muted">
         Getting bitten at night?{" "}
         <Link
-          to="/services/bed-bug-treatment"
+          to="/services#bed-bug-treatment"
           className="font-semibold text-brand-700 underline underline-offset-4 decoration-brand-300 hover:decoration-brand-600"
         >
           See how we treat bed bugs

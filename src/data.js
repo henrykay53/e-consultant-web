@@ -1,12 +1,13 @@
 /* ------------------------------------------------------------------ *
  * SERVICES
- * Each service gets enough real content to stand as its own landing
- * page. Thin pages with one sentence cannot rank for anything.
+ * We offer two services, both shown on the one /services page. Each
+ * `id` doubles as the anchor of its section there (/services#<id>).
  *
- * Order matters: it is the order cards appear in. Bed bugs are the
- * flagship (`featured: true`) and also get the optional `highlights`,
- * `protocol`, `prep` and `audiences` fields, which the service page
- * renders when present.
+ * `basePrice` is the starting price in naira. The final quote depends on
+ * the factors in `pricingFactors` below and is agreed after inspection.
+ *
+ * Bed bugs are the flagship (`featured: true`) and also carry the
+ * `highlights`, `protocol`, `prep` and `audiences` fields.
  * ------------------------------------------------------------------ */
 
 export const services = [
@@ -16,6 +17,7 @@ export const services = [
     icon: "bedBug",
     featured: true,
     title: "Bed Bug Treatment",
+    basePrice: 250000,
     short: "A two-treatment programme that covers the whole room, timed to the hatch cycle and checked before we sign off.",
     details:
       "Bed bug treatment is the work we are best known for. Bed bugs hide in seams, joints and cracks, not just mattresses, and their eggs survive a single spray. So we treat the whole room system — frame, furniture, skirting and soft furnishings — twice, then come back to confirm they're gone.",
@@ -89,155 +91,11 @@ export const services = [
     ],
   },
   {
-    id: "termite-treatment",
-    signsHeading: "Signs of termites",
-    icon: "termite",
-    title: "Termite Treatment",
-    short: "Common in new Lekki and Ajah builds, where untreated fill soil brings them in with the foundation.",
-    details:
-      "Thorough termite inspection, then soil treatment or baiting matched to the species. We protect the structure before the damage becomes a building bill.",
-    metaTitle: "Termite Control in Lagos",
-    metaDescription:
-      "Termite control in Lagos: inspection, soil barrier treatment, baiting systems and pre-construction anti-termite treatment. Book an inspection.",
-    signs: [
-      "Mud tubes running up foundations, walls or pillars",
-      "Winged swarmers or discarded wings near windows after rain",
-      "Wood that sounds hollow when tapped, or paint that bubbles unexpectedly",
-      "Doors and windows that suddenly stick in their frames",
-      "Frass — small pellet-like droppings near skirting or ceilings",
-    ],
-    includes: [
-      "Structural inspection of foundations, roof timbers, door frames and furniture",
-      "Identification of species (subterranean vs drywood changes the treatment entirely)",
-      "Soil barrier treatment or in-ground baiting stations",
-      "Direct injection into infested timbers where required",
-      "Written report and scheduled re-inspection",
-    ],
-    faqs: [
-      {
-        q: "How quickly do termites cause real damage?",
-        a: "Termites eat steadily and out of sight, so by the time damage is visible a colony has usually been active for a long time. Catching them early saves far more than it costs.",
-      },
-      {
-        q: "Can you treat a building that is still under construction?",
-        a: "Yes — pre-construction soil treatment is far easier than treating an infestation later, and we recommend it for any new build in Lagos.",
-      },
-    ],
-  },
-  {
-    id: "rodent-removal",
-    signsHeading: "Signs of rats and mice",
-    icon: "rodent",
-    title: "Rodent Removal",
-    short: "Trapping alone rarely solves it. We seal the entry points so they can't simply come back.",
-    details:
-      "Removal, proofing and hygiene advice to stop them coming back. Trapping alone rarely solves a rodent problem; sealing the entry points does.",
-    metaTitle: "Rat & Rodent Control in Lagos",
-    metaDescription:
-      "Rat and rodent control for Lagos homes and businesses. Trapping, secure baiting, entry-point proofing and sanitation advice. Book an inspection.",
-    signs: [
-      "Droppings along walls, in cupboards or behind the cooker",
-      "Gnaw marks on food packaging, cables, pipes or door edges",
-      "Scratching or scurrying in the ceiling at night",
-      "Grease marks along skirting boards where rodents run the same route",
-      "A persistent ammonia-like smell",
-    ],
-    includes: [
-      "Inspection to map runs, harbourage and every entry point",
-      "Tamper-resistant bait stations, or snap traps where children and pets are present",
-      "Proofing — sealing gaps around pipes, vents, roof eaves and door thresholds",
-      "Removal of carcasses and deodorising",
-      "Sanitation and food-storage advice to remove the reason they came",
-    ],
-    faqs: [
-      {
-        topic: "safety",
-        q: "Is baiting safe with children and pets in the house?",
-        a: "We use lockable tamper-resistant stations, and in homes with small children we will often recommend trapping instead. We will always tell you exactly what has been placed and where.",
-      },
-      {
-        q: "Why do they keep coming back?",
-        a: "Almost always because the entry point was never sealed. Proofing is the part of the job that actually ends the problem.",
-      },
-    ],
-  },
-  {
-    id: "snake-reptile-control",
-    signsHeading: "Signs snakes or reptiles are visiting",
-    icon: "reptile",
-    title: "Snake & Reptile Control",
-    short: "Snakes and lizards come for cover and food. We take away both and close the way in.",
-    details:
-      "Snakes and other reptiles come into a compound for cover, water and food — usually rodents. We find what is drawing them in, treat the perimeter, and seal the gaps they use to get inside.",
-    metaTitle: "Snake Removal & Control Lagos",
-    metaDescription:
-      "Snake removal and control for Lagos homes and estates: compound inspection, perimeter treatment, entry-point proofing and rodent control.",
-    signs: [
-      "Snakes seen in the compound, garden, drains or soakaway",
-      "Shed snake skins near walls, bushes, stored materials or the roof",
-      "Lizards or geckos indoors in large numbers",
-      "Rodent activity nearby — the main food source that draws snakes in",
-      "Overgrown bush, cleared land or a building site next to the property",
-    ],
-    includes: [
-      "Compound inspection: drains, soakaways, bushes, stored materials, roof and door gaps",
-      "Perimeter treatment with reptile repellent around the building and compound",
-      "Sealing entry points: gaps under doors, around pipes and in drain covers",
-      "Rodent control where rodents are drawing reptiles in",
-      "Written advice on clearing the cover and water that attract them",
-    ],
-    faqs: [
-      {
-        q: "There's a snake in the house right now. What should I do?",
-        a: "Keep everyone, including pets, well away from it. Don't try to kill or corner it. If it's safe, close the door to that room and put a towel along the gap, then call us.",
-      },
-      {
-        q: "Will repellent keep them away for good?",
-        a: "Repellent helps, but the lasting fix is removing what draws them in — cover, water and rodents — and closing the way inside. That's why we inspect the whole compound first.",
-      },
-    ],
-  },
-  {
-    id: "cockroach-control",
-    signsHeading: "Signs of a cockroach problem",
-    icon: "general",
-    title: "Cockroach Control",
-    short: "The one that embarrasses you in front of guests. Cleared discreetly, kitchen and drains included.",
-    details:
-      "Thorough inspection, targeted gel baiting and residual spraying, a follow-up visit, and prevention advice. Options suited to homes with children and pets.",
-    metaTitle: "Cockroach Control in Lagos",
-    metaDescription:
-      "Cockroach control in Lagos for homes, restaurants and offices: gel baiting, residual and drain treatment, plus a follow-up visit. Book an inspection.",
-    signs: [
-      "Droppings that look like coarse black pepper along skirting boards and inside cupboards",
-      "A musty, oily smell in the kitchen that does not clear with cleaning",
-      "Shed skins or egg cases (oothecae) behind appliances",
-      "Sightings during the day — usually a sign the population is already large",
-    ],
-    includes: [
-      "Full inspection of kitchen, bathrooms, drains and service ducts",
-      "Gel bait applied to harbourage points rather than blanket spraying",
-      "Residual barrier treatment at entry points",
-      "Drain and waste-area treatment where cockroaches breed",
-      "Follow-up visit within 14 days",
-    ],
-    faqs: [
-      {
-        topic: "leave",
-        q: "Do I need to leave the house?",
-        a: "For gel baiting, no. For a full residual spray we ask you to stay out for 2–4 hours and ventilate before re-entry.",
-      },
-      {
-        q: "Why do they come back after I spray myself?",
-        a: "Supermarket sprays kill what you can see and scatter the rest deeper into the building. Gel bait is carried back to the harbourage and reaches the ones you never see.",
-      },
-    ],
-  },
-  {
-    id: "detailed-fumigation",
+    id: "general-fumigation",
     signsHeading: "When a full fumigation makes sense",
     icon: "fumigation",
-    title: "Detailed Fumigation",
+    title: "General Fumigation",
+    basePrice: 100000,
     short: "Whole-property treatment before you move in, after a build, or on a schedule for commercial premises.",
     details:
       "Whole-property treatment for the common household pests in one visit, with clear safety steps for people, pets and plants. A good choice before moving in, after a build, or on a schedule for commercial premises.",
@@ -268,45 +126,19 @@ export const services = [
       },
     ],
   },
-  {
-    id: "cleaning",
-    signsHeading: "When to book a post-treatment clean",
-    icon: "cleaning",
-    title: "Post-Treatment Cleaning",
-    protocol: [
-      ["Call us", "Tell us the property, its size and what's been treated, and we book a time."],
-      ["Walk-through", "We look at the property first, so the clean covers what actually needs doing."],
-      ["Quote sent and agreed", "Only after the walk-through do we send your quote. Nothing starts until you've agreed it."],
-      ["Deep clean", "Residue, droppings and dead insects cleared, and kitchens, bathrooms and bin areas cleaned and sanitised."],
-      ["Prevention advice", "What to change in storage and waste habits so pests have less reason to come back."],
-    ],
-    short: "Fumigation removes the pests. Cleaning removes what attracted them in the first place.",
-    details:
-      "Fumigation removes the pests; cleaning removes what attracted them. Deep cleaning and sanitisation for homes and offices, including homes with pets.",
-    metaTitle: "Post-Fumigation Cleaning Lagos",
-    metaDescription:
-      "Post-fumigation cleaning in Lagos for homes and offices. Removes residue, droppings and the food sources that draw pests back.",
-    signs: [
-      "A property has just been fumigated and needs residue and droppings cleared",
-      "A move-in or move-out clean is needed",
-      "Kitchen grease build-up is feeding a recurring cockroach problem",
-      "An office or clinic needs routine sanitisation",
-    ],
-    includes: [
-      "Removal of dead insects, droppings and treatment residue",
-      "Deep clean of kitchen surfaces, cupboards and behind appliances",
-      "Sanitisation of bathrooms and high-touch surfaces",
-      "Waste-area and bin-store cleaning",
-      "Advice on the storage and waste habits that cause repeat infestations",
-    ],
-    faqs: [
-      {
-        q: "Should cleaning happen before or after fumigation?",
-        a: "After. Cleaning first removes the residue we need to leave behind, and deep cleaning before treatment can drive pests deeper into the structure.",
-      },
-    ],
-  },
 ];
+
+/** What moves a quote above the base price. Shown on the services page. */
+export const pricingFactors = [
+  { title: "Level of infestation", body: "A heavy, long-standing infestation takes more product and more time than an early one." },
+  { title: "Size of the building", body: "Floor area, number of floors and the compound all add to the work." },
+  { title: "Rooms, beds and furniture", body: "For bed bugs, each room, bed, sofa and piece of furniture is treated by hand, so the count matters." },
+  { title: "Location and distance", body: "Jobs further from our base, or outside our usual areas, carry a travel cost." },
+  { title: "Urgency", body: "Express, same-day or out-of-hours visits cost more than a booked slot." },
+];
+
+/** ₦250,000 */
+export const formatNaira = (amount) => `₦${amount.toLocaleString("en-NG")}`;
 
 export const locationLabels = {
   lagosIsland: "Lagos Island",

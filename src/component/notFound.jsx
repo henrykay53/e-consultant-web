@@ -39,7 +39,7 @@ const NotFound = () => (
           {services.slice(0, 4).map((s) => (
             <li key={s.id}>
               <Link
-                to={`/services/${s.id}`}
+                to={`/services#${s.id}`}
                 className="group inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:gap-2.5 transition-all"
               >
                 {s.title}

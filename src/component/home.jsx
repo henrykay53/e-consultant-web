@@ -13,7 +13,7 @@ const Home = () => (
   <>
     <Seo
       title={null}
-      description="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us."
+      description="Bed bug treatment from ₦250,000 and general fumigation from ₦100,000 across Lagos. Inspection first, final price agreed before work. Call or WhatsApp us."
       path="/"
     />
 

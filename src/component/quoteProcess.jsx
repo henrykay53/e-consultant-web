@@ -24,7 +24,7 @@ const quoteSteps = [
 ];
 
 const quoteRule =
-  "We can't quote until we've spoken to you and inspected the property.";
+  "Our prices start at ₦100,000 for general fumigation and ₦250,000 for bed bug treatment. Your final price is confirmed after we've spoken to you and inspected the property.";
 
 /** One-line notice for under forms and beside quote buttons. */
 export const QuoteNotice = ({ className = "" }) => (
@@ -34,7 +34,7 @@ export const QuoteNotice = ({ className = "" }) => (
     <Info size={16} className="text-brass-600 shrink-0 mt-0.5" aria-hidden="true" />
     <span>
       <strong className="text-ink">How quotes work:</strong> {quoteRule} We call
-      you first, book an inspection, and then send a quote for you to agree.
+      you first, book an inspection, and then send your final quote to agree.
     </span>
   </p>
 );
@@ -50,8 +50,8 @@ const QuoteProcess = ({ tone = "bone" }) => (
           <span className="block text-brand-600">then your quote.</span>
         </h2>
         <p className="mt-4 text-ink-soft leading-relaxed">
-          {quoteRule} A guess over the phone helps nobody, so every quote
-          comes after a technician has seen the problem.
+          {quoteRule} The size of the job decides the rest, so every final
+          quote comes after a technician has seen the problem.
         </p>
       </div>
 

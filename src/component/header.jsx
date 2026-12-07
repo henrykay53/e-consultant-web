@@ -7,7 +7,6 @@ import LiveStatus from "./liveStatus";
 import CallButton from "./callButton";
 
 const navLinks = [
-  { label: "Bed Bugs", path: "/services/bed-bug-treatment" },
   { label: "Services", path: "/services" },
   { label: "Areas", path: "/areas" },
   { label: "About", path: "/about" },

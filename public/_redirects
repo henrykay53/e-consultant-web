@@ -10,11 +10,18 @@ http://econsultantsglobaltiija.netlify.app/*   https://econsultantsglobaltiija.c
 # No SPA catch-all: every real page is prerendered to its own HTML file, and
 # anything else falls through to 404.html with a proper 404 status.
 
-# Bed bug treatment moved to a descriptive URL.
-/services/disinfestation  /services/bed-bug-treatment  301!
+# Every service now lives on the one /services page.
+/services/disinfestation         /services  301!
+/services/bed-bug-treatment      /services  301!
+/services/detailed-fumigation    /services  301!
+/services/termite-treatment      /services  301!
+/services/rodent-removal         /services  301!
+/services/snake-reptile-control  /services  301!
+/services/cockroach-control      /services  301!
+/services/cleaning               /services  301!
 
 # Off-topic garden post removed in the blog clean-up.
 /blog/biofumigation-a-safer-alternative  /blog  301!
 
-# The pricing page was removed; send old links and search results to contact.
-/pricing  /contact  301!
+# Prices now live on the services page.
+/pricing  /services  301!
