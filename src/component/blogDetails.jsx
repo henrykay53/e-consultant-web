@@ -23,6 +23,13 @@ const relatedTo = (post) =>
     .slice(0, 3)
     .map(({ p }) => p);
 
+/** A stable offset per post, so each post shows the insect pattern differently. */
+const patternOffset = (id) => {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return `${h % 360}px ${Math.floor(h / 360) % 360}px`;
+};
+
 const BlogDetail = () => {
   const { id } = useParams();
   const post = sortedPosts.find((p) => p.id === id);
@@ -32,6 +39,7 @@ const BlogDetail = () => {
   const service = services.find((s) => s.id === post.relatedService);
   const ServiceIcon = iconForService(post.relatedService);
   const related = relatedTo(post);
+  const patternStyle = { "--insects-pos": patternOffset(post.id) };
 
   const schema = {
     "@context": "https://schema.org",
@@ -59,7 +67,7 @@ const BlogDetail = () => {
       />
 
       <article className="bg-white">
-        <header className="relative overflow-hidden bg-gradient-to-b from-bone-200 to-bone bugs-light border-b border-bone-300">
+        <header className="insects overflow-hidden bg-gradient-to-b from-bone-200 to-bone border-b border-bone-300" style={patternStyle}>
           <div className="relative max-w-3xl mx-auto px-4 py-12 md:py-16">
             <Link
               to="/blog"
@@ -92,6 +100,7 @@ const BlogDetail = () => {
           </div>
         </header>
 
+        <div className="insects insects-gutters" style={patternStyle}>
         <div className="max-w-3xl mx-auto px-4 py-12">
           {post.image && (
             <img
@@ -182,6 +191,7 @@ const BlogDetail = () => {
             <span className="font-semibold text-ink-soft">{post.author}.</span> {post.authorBio} This guide
             is general information, not medical advice. In an emergency, go to the nearest hospital.
           </p>
+        </div>
         </div>
       </article>
 
