@@ -94,7 +94,7 @@ const Footer = () => {
               {services.map((s) => (
                 <li key={s.id}>
                   <Link
-                    to={`/services/${s.id}`}
+                    to={`/services#${s.id}`}
                     className="hover:text-brass-300 transition-colors"
                   >
                     {s.title}

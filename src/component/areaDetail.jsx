@@ -95,7 +95,7 @@ const AreaDetail = () => {
               {services.map((s) => (
                 <Link
                   key={s.id}
-                  to={`/services/${s.id}`}
+                  to={`/services#${s.id}`}
                   className="group flex items-center justify-between gap-3 border border-bone-300 rounded-xl px-4 py-3.5 bg-bone hover:border-brand-300 hover:bg-white transition-all"
                 >
                   <span className="font-semibold text-sm">{s.title}</span>

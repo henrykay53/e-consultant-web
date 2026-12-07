@@ -134,7 +134,7 @@ const BlogDetail = () => {
                     Message us and we&apos;ll book an inspection. Your quote follows once we&apos;ve seen the problem.
                   </p>
                   <Link
-                    to={`/services/${service.id}`}
+                    to={`/services#${service.id}`}
                     className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-brass-300 hover:gap-2.5 transition-all"
                   >
                     How we handle it <ArrowRight size={14} aria-hidden="true" />

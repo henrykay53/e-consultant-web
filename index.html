@@ -9,7 +9,7 @@
          page at build time by scripts/prerender.mjs, because social
          crawlers do not execute JavaScript. -->
     <title>Pest Control &amp; Fumigation Lagos | E Consultants Global Tiija</title>
-    <meta name="description" content="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us." />
+    <meta name="description" content="Bed bug treatment from ₦250,000 and general fumigation from ₦100,000 across Lagos. Inspection first, final price agreed before work. Call or WhatsApp us." />
     <link rel="canonical" href="https://econsultantsglobaltiija.com.ng/" />
 
     <link rel="icon" type="image/png" href="/logo/logo.png" />
@@ -22,7 +22,7 @@
 
     <meta property="og:site_name" content="E Consultants Global Tiija" />
     <meta property="og:title" content="Pest Control &amp; Fumigation Lagos | E Consultants Global Tiija" />
-    <meta property="og:description" content="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us." />
+    <meta property="og:description" content="Bed bug treatment from ₦250,000 and general fumigation from ₦100,000 across Lagos. Inspection first, final price agreed before work. Call or WhatsApp us." />
     <meta property="og:image" content="https://econsultantsglobaltiija.com.ng/images/social-preview.jpg" />
     <meta property="og:url" content="https://econsultantsglobaltiija.com.ng/" />
     <meta property="og:type" content="website" />
@@ -30,7 +30,7 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pest Control &amp; Fumigation Lagos | E Consultants Global Tiija" />
-    <meta name="twitter:description" content="Bed bug treatment and pest control across Lagos: termites, rodents, snakes and cockroaches. Inspection first, then a quote you agree. Call or WhatsApp us." />
+    <meta name="twitter:description" content="Bed bug treatment from ₦250,000 and general fumigation from ₦100,000 across Lagos. Inspection first, final price agreed before work. Call or WhatsApp us." />
     <meta name="twitter:image" content="https://econsultantsglobaltiija.com.ng/images/social-preview.jpg" />
 
     <!-- Business structured data (PestControlService) is generated from
@@ -39,8 +39,188 @@
          address and hours cannot drift from the Google Business Profile. -->
 
     <script defer src="/ga-init.js"></script>
+    <!-- Splash: the bug that greets visitors while the page loads. Inline
+         so it paints immediately; the script after it removes it. -->
+    <style>
+      :root {
+        --sp-out: cubic-bezier(.16, 1, .3, 1);      /* expo ease-out */
+        --sp-sine: cubic-bezier(.37, 0, .63, 1);    /* sine in-out, for hovering */
+      }
+      html.splash-lock, html.splash-lock body { overflow: hidden; }
+      html.splash-lock #root { opacity: 0; transform: scale(.985); }
+      html.splash-reveal #root { transition: opacity .55s var(--sp-out), transform .7s var(--sp-out); transform-origin: 50% 0; }
+
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(120% 85% at 50% 40%, #FDFAF6 0%, #F4EDE6 62%, #E9DED4 100%);
+        transition: opacity .5s var(--sp-out), visibility .5s;
+      }
+      #splash svg { width: 184px; height: 184px; overflow: visible; }
+      #splash svg, #splash .sp-word { will-change: transform, opacity; }
+
+      /* Arrival: the bug drifts up out of a soft blur. */
+      .sp-stage { opacity: 0; transform: translateY(14px) scale(.92); filter: blur(6px);
+        animation: sp-arrive .6s var(--sp-out) forwards;
+        transition: transform .5s var(--sp-out), filter .5s var(--sp-out); }
+
+      /* Hover: slow drift plus a gentle tilt, out of phase so it never loops visibly. */
+      .sp-drift { animation: sp-drift 3.2s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 110px; }
+      .sp-tilt  { animation: sp-tilt 2.3s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 90px;
+        transition: transform .65s var(--sp-out); }
+      .sp-shadow { fill: #3A0910; opacity: .12; animation: sp-shadow 3.2s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 190px;
+        transition: transform .6s var(--sp-out), opacity .6s var(--sp-out); }
+      .sp-glow { opacity: .35; animation: sp-breathe 3.2s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 104px;
+        transition: transform .7s var(--sp-out), opacity .7s var(--sp-out); }
+
+      /* Wings: a fast flicker, with blurred ghosts for the motion blur. */
+      .sp-wing { transform-box: view-box; transform-origin: 100px 85px; }
+      .sp-membrane { fill: url(#sp-wing-fill); stroke: #B08A4A; stroke-width: 1.1; stroke-linejoin: round; }
+      .sp-vein { fill: none; stroke: #B08A4A; stroke-width: .75; opacity: .55; stroke-linecap: round; }
+      .sp-f.sp-l { transform: rotate(36deg);  animation: sp-flick-fl .07s var(--sp-sine) infinite alternate; }
+      .sp-f.sp-r { transform: rotate(-36deg); animation: sp-flick-fr .07s var(--sp-sine) infinite alternate; }
+      .sp-h.sp-l { transform: rotate(26deg);  animation: sp-flick-hl .07s var(--sp-sine) -.035s infinite alternate; }
+      .sp-h.sp-r { transform: rotate(-26deg); animation: sp-flick-hr .07s var(--sp-sine) -.035s infinite alternate; }
+      .sp-ghosts { fill: #E8D3A0; filter: url(#sp-blur); opacity: .32; transition: opacity .35s var(--sp-out); }
+      .sp-ghosts .sp-gl1 { transform: rotate(24deg); }  .sp-ghosts .sp-gl2 { transform: rotate(50deg); }
+      .sp-ghosts .sp-gr1 { transform: rotate(-24deg); } .sp-ghosts .sp-gr2 { transform: rotate(-50deg); }
+      .sp-legs { fill: none; stroke: #3A0910; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .sp-antenna { fill: none; stroke: #3A0910; stroke-width: 2.1; stroke-linecap: round; }
+
+      /* Wordmark and a hairline of gold that fills as the page loads. */
+      .sp-word { margin-top: 22px; text-align: center; color: #6E1220; opacity: 0; transform: translateY(8px);
+        animation: sp-rise .6s var(--sp-out) .15s forwards; transition: transform .5s var(--sp-out), opacity .4s var(--sp-out); }
+      .sp-word b { display: block; font: 700 23px/1.1 Fraunces, Georgia, serif; letter-spacing: -.01em; }
+      .sp-word span { display: block; margin-top: 7px; font: 600 10px/1 "Public Sans", system-ui, sans-serif;
+        letter-spacing: .42em; color: #6B5F62; animation: sp-track .9s var(--sp-out) .15s forwards; }
+      .sp-line { position: relative; width: 132px; height: 1px; margin: 20px auto 0; background: rgba(110, 18, 32, .12); overflow: hidden; border-radius: 1px; }
+      .sp-line i { position: absolute; inset: 0; background: linear-gradient(90deg, #C9A45E, #E3C88A, #C9A45E);
+        transform: scaleX(0); transform-origin: 0 50%; animation: sp-progress 1s var(--sp-out) .1s forwards; }
+
+      /* Ready: the flicker settles and the wings open out, fore then hind. */
+      #splash.is-open .sp-wing { animation: none; transition: transform .7s var(--sp-out); }
+      #splash.is-open .sp-h { transition-delay: .05s; }
+      #splash.is-open .sp-f.sp-l { transform: rotate(116deg); }
+      #splash.is-open .sp-f.sp-r { transform: rotate(-116deg); }
+      #splash.is-open .sp-h.sp-l { transform: rotate(66deg); }
+      #splash.is-open .sp-h.sp-r { transform: rotate(-66deg); }
+      #splash.is-open .sp-ghosts { opacity: 0; }
+      #splash.is-open .sp-tilt { animation: none; transform: scale(1.05); }
+      #splash.is-open .sp-glow { animation: none; opacity: .6; transform: scale(1.45); }
+      #splash.is-open .sp-line i { animation: none; transform: scaleX(1); transition: transform .4s var(--sp-out); }
+
+      /* Leave: the bug lifts into the light and the site settles in underneath. */
+      #splash.is-leaving { opacity: 0; visibility: hidden; }
+      #splash.is-leaving .sp-stage { transform: translateY(-22px) scale(1.08); filter: blur(3px); }
+      #splash.is-leaving .sp-word { opacity: 0; transform: translateY(-6px); }
+      #splash.is-leaving .sp-shadow { opacity: 0; transform: scale(.6); }
+
+      @keyframes sp-arrive { to { opacity: 1; transform: none; filter: blur(0); } }
+      @keyframes sp-rise { to { opacity: 1; transform: none; } }
+      @keyframes sp-track { from { letter-spacing: .42em; } to { letter-spacing: .3em; } }
+      @keyframes sp-progress { 0% { transform: scaleX(0); } 100% { transform: scaleX(.86); } }
+      @keyframes sp-flick-fl { from { transform: rotate(24deg); } to { transform: rotate(50deg); } }
+      @keyframes sp-flick-fr { from { transform: rotate(-24deg); } to { transform: rotate(-50deg); } }
+      @keyframes sp-flick-hl { from { transform: rotate(16deg); } to { transform: rotate(38deg); } }
+      @keyframes sp-flick-hr { from { transform: rotate(-16deg); } to { transform: rotate(-38deg); } }
+      @keyframes sp-drift { 0%, 100% { transform: translate(0, 2px); } 25% { transform: translate(2.5px, -2px); } 50% { transform: translate(0, -6px); } 75% { transform: translate(-2.5px, -2px); } }
+      @keyframes sp-tilt { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+      @keyframes sp-shadow { 0%, 100% { transform: scale(1); opacity: .14; } 50% { transform: scale(.8); opacity: .07; } }
+      @keyframes sp-breathe { 0%, 100% { transform: scale(.94); opacity: .3; } 50% { transform: scale(1.06); opacity: .42; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash *, #splash *::before { animation: none !important; transition: none !important; }
+        .sp-stage, .sp-word { opacity: 1; transform: none; filter: none; }
+        .sp-ghosts { display: none; }
+        html.splash-lock #root { transform: none; }
+      }
+    </style>
+    <noscript><style>#splash { display: none; }</style></noscript>
   </head>
   <body>
+    <div id="splash" role="status" aria-label="Loading E Consultants Global Tiija">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="sp-wing-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFF6E2" stop-opacity=".95"/>
+            <stop offset=".6" stop-color="#F0DDB0" stop-opacity=".72"/>
+            <stop offset="1" stop-color="#E3C88A" stop-opacity=".5"/>
+          </linearGradient>
+          <radialGradient id="sp-shell" cx=".36" cy=".28" r=".85">
+            <stop offset="0" stop-color="#B0283A"/>
+            <stop offset=".5" stop-color="#6E1220"/>
+            <stop offset="1" stop-color="#2E060C"/>
+          </radialGradient>
+          <radialGradient id="sp-glow-fill">
+            <stop offset="0" stop-color="#F3DDA8" stop-opacity=".9"/>
+            <stop offset=".55" stop-color="#F3DDA8" stop-opacity=".25"/>
+            <stop offset="1" stop-color="#F3DDA8" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="sp-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+        </defs>
+        <circle class="sp-glow" cx="100" cy="104" r="86" fill="url(#sp-glow-fill)"/>
+        <ellipse class="sp-shadow" cx="100" cy="190" rx="34" ry="4.5"/>
+        <g class="sp-stage">
+          <g class="sp-drift">
+            <g class="sp-tilt">
+              <g class="sp-legs"><path d="M93 80 L81 72 L75 60 M91 88 L77 90 L66 85 M93 96 L82 107 L76 120"/><g transform="matrix(-1 0 0 1 200 0)"><path d="M93 80 L81 72 L75 60 M91 88 L77 90 L66 85 M93 96 L82 107 L76 120"/></g></g>
+              <ellipse cx="100" cy="124" rx="14" ry="28" fill="url(#sp-shell)"/>
+              <path d="M87 114 Q100 119 113 114 M86 126 Q100 131 114 126 M88 138 Q100 143 112 138" fill="none" stroke="#2E060C" stroke-width="1.3" opacity=".45"/>
+              <g class="sp-ghosts">
+                <g class="sp-wing sp-gl1"><path d="M100 84 C 86 100, 82 140, 94 164 C 99 173, 109 169, 110 156 C 111 128, 107 100, 100 84 Z"/></g><g class="sp-wing sp-gl2"><path d="M100 84 C 86 100, 82 140, 94 164 C 99 173, 109 169, 110 156 C 111 128, 107 100, 100 84 Z"/></g>
+                <g class="sp-wing sp-gr1"><g transform="matrix(-1 0 0 1 200 0)"><path d="M100 84 C 86 100, 82 140, 94 164 C 99 173, 109 169, 110 156 C 111 128, 107 100, 100 84 Z"/></g></g><g class="sp-wing sp-gr2"><g transform="matrix(-1 0 0 1 200 0)"><path d="M100 84 C 86 100, 82 140, 94 164 C 99 173, 109 169, 110 156 C 111 128, 107 100, 100 84 Z"/></g></g>
+              </g>
+              <g class="sp-wing sp-h sp-l"><path class="sp-membrane" d="M100 86 C 90 98, 88 124, 96 140 C 100 147, 108 143, 108 133 C 108 114, 105 97, 100 86 Z"/></g>
+              <g class="sp-wing sp-h sp-r"><g transform="matrix(-1 0 0 1 200 0)"><path class="sp-membrane" d="M100 86 C 90 98, 88 124, 96 140 C 100 147, 108 143, 108 133 C 108 114, 105 97, 100 86 Z"/></g></g>
+              <g class="sp-wing sp-f sp-l"><path class="sp-membrane" d="M100 84 C 86 100, 82 140, 94 164 C 99 173, 109 169, 110 156 C 111 128, 107 100, 100 84 Z"/><path class="sp-vein" d="M100 88 C 99 110, 100 135, 101 160 M100 102 C 94 118, 92 132, 93 146 M101 108 C 105 122, 107 136, 106 150"/></g>
+              <g class="sp-wing sp-f sp-r"><g transform="matrix(-1 0 0 1 200 0)"><path class="sp-membrane" d="M100 84 C 86 100, 82 140, 94 164 C 99 173, 109 169, 110 156 C 111 128, 107 100, 100 84 Z"/><path class="sp-vein" d="M100 88 C 99 110, 100 135, 101 160 M100 102 C 94 118, 92 132, 93 146 M101 108 C 105 122, 107 136, 106 150"/></g></g>
+              <ellipse cx="100" cy="86" rx="12" ry="13" fill="url(#sp-shell)"/>
+              <ellipse cx="95.5" cy="80.5" rx="4.2" ry="2.4" fill="#fff" opacity=".24"/>
+              <path class="sp-antenna" d="M96 56 C 92 45, 86 39, 78 37 M104 56 C 108 45, 114 39, 122 37"/>
+              <circle cx="78" cy="37" r="2.3" fill="#2E060C"/><circle cx="122" cy="37" r="2.3" fill="#2E060C"/>
+              <circle cx="100" cy="64" r="9" fill="url(#sp-shell)"/>
+              <circle cx="94.5" cy="61" r="2.3" fill="#E3C88A"/><circle cx="105.5" cy="61" r="2.3" fill="#E3C88A"/>
+              <circle cx="97" cy="60" r="2" fill="#fff" opacity=".2"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="sp-word"><b>E Consultants</b><span>GLOBAL TIIJA LTD</span><div class="sp-line"><i></i></div></div>
+    </div>
+    <script>
+      // Flicker while the page loads, open the wings once it's ready, then
+      // lift away as the site fades up underneath: about 2 seconds in all
+      // (MIN_MS + OPEN_MS + FADE_MS) on a normal load, never longer than MAX_MS.
+      (function () {
+        var el = document.getElementById("splash");
+        if (!el) return;
+        var root = document.documentElement;
+        root.classList.add("splash-lock");
+        var MIN_MS = 850, MAX_MS = 6000, OPEN_MS = 650, FADE_MS = 500;
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var start = Date.now(), done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          setTimeout(function () {
+            el.classList.add("is-open");
+            setTimeout(function () {
+              root.classList.add("splash-reveal");
+              el.classList.add("is-leaving");
+              void root.offsetWidth; // commit the transition before unlocking
+              root.classList.remove("splash-lock");
+              setTimeout(function () {
+                el.remove();
+                root.classList.remove("splash-reveal", "splash-lock");
+              }, reduce ? 0 : FADE_MS + 50);
+            }, reduce ? 150 : OPEN_MS);
+          }, Math.max(0, (reduce ? 400 : MIN_MS) - (Date.now() - start)));
+        }
+        if (document.readyState === "complete") finish();
+        else window.addEventListener("load", finish);
+        setTimeout(finish, MAX_MS);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

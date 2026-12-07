@@ -409,7 +409,7 @@ Termite treatment depends on the species, and what works for subterranean termit
       "Safe pest control isn't about one magic product. It's about using less chemical, in the right places, and keeping the family away until it's safe.",
     image: ecoImg,
     tags: ["Safety", "Children & Pets", "Prevention"],
-    relatedService: "detailed-fumigation",
+    relatedService: "general-fumigation",
     takeaways: [
       "Prevention first: remove food, water and shelter.",
       "Targeted baits and gels over blanket spraying.",
@@ -450,7 +450,7 @@ The EPA recommends using a trained, certified applicator for pesticide treatment
       "There's no single right schedule. How often you need treatment depends on your property, your pests, and what's drawing them in.",
     image: fumigateImg,
     tags: ["Fumigation", "Prevention", "Planning"],
-    relatedService: "detailed-fumigation",
+    relatedService: "general-fumigation",
     takeaways: [
       "Treat when there's a problem, not just because the calendar says so.",
       "Regular inspections catch problems early. Termites especially.",
@@ -492,7 +492,7 @@ The right schedule comes from an inspection: what pests are present, where they'
       "A little preparation helps the treatment reach the pests and keeps your family, food and pets safe. Here's what to do before we arrive.",
     image: checkListImg,
     tags: ["Fumigation", "Checklist", "Safety"],
-    relatedService: "detailed-fumigation",
+    relatedService: "general-fumigation",
     takeaways: [
       "Put food, utensils and toothbrushes away in sealed containers or cupboards.",
       "Clear access to skirting, under sinks and behind appliances.",
