@@ -48,30 +48,30 @@
       }
       html.splash-lock, html.splash-lock body { overflow: hidden; }
       html.splash-lock #root { opacity: 0; transform: scale(.985); }
-      html.splash-reveal #root { transition: opacity .55s var(--sp-out), transform .7s var(--sp-out); transform-origin: 50% 0; }
+      html.splash-reveal #root { transition: opacity .2s var(--sp-out), transform .25s var(--sp-out); transform-origin: 50% 0; }
 
       #splash {
         position: fixed; inset: 0; z-index: 9999;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         background: radial-gradient(120% 85% at 50% 40%, #FDFAF6 0%, #F4EDE6 62%, #E9DED4 100%);
-        transition: opacity .5s var(--sp-out), visibility .5s;
+        transition: opacity .15s var(--sp-out), visibility .15s;
       }
       #splash svg { width: 184px; height: 184px; overflow: visible; }
       #splash svg, #splash .sp-word { will-change: transform, opacity; }
 
       /* Arrival: the bug drifts up out of a soft blur. */
       .sp-stage { opacity: 0; transform: translateY(14px) scale(.92); filter: blur(6px);
-        animation: sp-arrive .6s var(--sp-out) forwards;
-        transition: transform .5s var(--sp-out), filter .5s var(--sp-out); }
+        animation: sp-arrive .2s var(--sp-out) forwards;
+        transition: transform .15s var(--sp-out), filter .15s var(--sp-out); }
 
       /* Hover: slow drift plus a gentle tilt, out of phase so it never loops visibly. */
       .sp-drift { animation: sp-drift 3.2s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 110px; }
       .sp-tilt  { animation: sp-tilt 2.3s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 90px;
-        transition: transform .65s var(--sp-out); }
+        transition: transform .2s var(--sp-out); }
       .sp-shadow { fill: #3A0910; opacity: .12; animation: sp-shadow 3.2s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 190px;
-        transition: transform .6s var(--sp-out), opacity .6s var(--sp-out); }
+        transition: transform .2s var(--sp-out), opacity .2s var(--sp-out); }
       .sp-glow { opacity: .35; animation: sp-breathe 3.2s var(--sp-sine) infinite; transform-box: view-box; transform-origin: 100px 104px;
-        transition: transform .7s var(--sp-out), opacity .7s var(--sp-out); }
+        transition: transform .22s var(--sp-out), opacity .22s var(--sp-out); }
 
       /* Wings: a fast flicker, with blurred ghosts for the motion blur. */
       .sp-wing { transform-box: view-box; transform-origin: 100px 85px; }
@@ -89,17 +89,17 @@
 
       /* Wordmark and a hairline of gold that fills as the page loads. */
       .sp-word { margin-top: 22px; text-align: center; color: #6E1220; opacity: 0; transform: translateY(8px);
-        animation: sp-rise .6s var(--sp-out) .15s forwards; transition: transform .5s var(--sp-out), opacity .4s var(--sp-out); }
+        animation: sp-rise .2s var(--sp-out) forwards; transition: transform .15s var(--sp-out), opacity .12s var(--sp-out); }
       .sp-word b { display: block; font: 700 23px/1.1 Fraunces, Georgia, serif; letter-spacing: -.01em; }
       .sp-word span { display: block; margin-top: 7px; font: 600 10px/1 "Public Sans", system-ui, sans-serif;
-        letter-spacing: .42em; color: #6B5F62; animation: sp-track .9s var(--sp-out) .15s forwards; }
+        letter-spacing: .42em; color: #6B5F62; animation: sp-track .3s var(--sp-out) forwards; }
       .sp-line { position: relative; width: 132px; height: 1px; margin: 20px auto 0; background: rgba(110, 18, 32, .12); overflow: hidden; border-radius: 1px; }
       .sp-line i { position: absolute; inset: 0; background: linear-gradient(90deg, #C9A45E, #E3C88A, #C9A45E);
-        transform: scaleX(0); transform-origin: 0 50%; animation: sp-progress 1s var(--sp-out) .1s forwards; }
+        transform: scaleX(0); transform-origin: 0 50%; animation: sp-progress .25s var(--sp-out) forwards; }
 
       /* Ready: the flicker settles and the wings open out, fore then hind. */
-      #splash.is-open .sp-wing { animation: none; transition: transform .7s var(--sp-out); }
-      #splash.is-open .sp-h { transition-delay: .05s; }
+      #splash.is-open .sp-wing { animation: none; transition: transform .22s var(--sp-out); }
+      #splash.is-open .sp-h { transition-delay: .02s; }
       #splash.is-open .sp-f.sp-l { transform: rotate(116deg); }
       #splash.is-open .sp-f.sp-r { transform: rotate(-116deg); }
       #splash.is-open .sp-h.sp-l { transform: rotate(66deg); }
@@ -107,7 +107,7 @@
       #splash.is-open .sp-ghosts { opacity: 0; }
       #splash.is-open .sp-tilt { animation: none; transform: scale(1.05); }
       #splash.is-open .sp-glow { animation: none; opacity: .6; transform: scale(1.45); }
-      #splash.is-open .sp-line i { animation: none; transform: scaleX(1); transition: transform .4s var(--sp-out); }
+      #splash.is-open .sp-line i { animation: none; transform: scaleX(1); transition: transform .15s var(--sp-out); }
 
       /* Leave: the bug lifts into the light and the site settles in underneath. */
       #splash.is-leaving { opacity: 0; visibility: hidden; }
@@ -189,14 +189,14 @@
     </div>
     <script>
       // Flicker while the page loads, open the wings once it's ready, then
-      // lift away as the site fades up underneath: about 2 seconds in all
+      // lift away as the site fades up underneath: about half a second in all
       // (MIN_MS + OPEN_MS + FADE_MS) on a normal load, never longer than MAX_MS.
       (function () {
         var el = document.getElementById("splash");
         if (!el) return;
         var root = document.documentElement;
         root.classList.add("splash-lock");
-        var MIN_MS = 850, MAX_MS = 6000, OPEN_MS = 650, FADE_MS = 500;
+        var MIN_MS = 200, MAX_MS = 6000, OPEN_MS = 180, FADE_MS = 120;
         var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
         var start = Date.now(), done = false;
         function finish() {
@@ -212,9 +212,9 @@
               setTimeout(function () {
                 el.remove();
                 root.classList.remove("splash-reveal", "splash-lock");
-              }, reduce ? 0 : FADE_MS + 50);
-            }, reduce ? 150 : OPEN_MS);
-          }, Math.max(0, (reduce ? 400 : MIN_MS) - (Date.now() - start)));
+              }, reduce ? 0 : FADE_MS + 40);
+            }, reduce ? 60 : OPEN_MS);
+          }, Math.max(0, (reduce ? 200 : MIN_MS) - (Date.now() - start)));
         }
         if (document.readyState === "complete") finish();
         else window.addEventListener("load", finish);
