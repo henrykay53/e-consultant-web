@@ -147,8 +147,8 @@ export const locationLabels = {
 
 /* ------------------------------------------------------------------ *
  * SERVICE AREAS
- * One page per area, because "fumigation in Lekki" is what people
- * actually search — not "pest control".
+ * All shown on the one /areas page; each `id` is the anchor of its
+ * section there (/areas#<id>).
  * ------------------------------------------------------------------ */
 
 export const serviceAreas = [
@@ -159,8 +159,7 @@ export const serviceAreas = [
     blurb:
       "Fumigation and pest control across Lekki Phase 1, Phase 2, Chevron, Agungi, Osapa London and the Lekki–Epe corridor.",
     context:
-      "Lekki's mix of new-build estates and reclaimed low-lying land makes it particularly prone to termites and cockroaches. Freshly completed developments often bring termite activity in with untreated fill soil, and the high water table means drains and soakaways need attention as part of any serious treatment.",
-    common: ["Termites in new builds", "Cockroaches", "Rodents in estates", "Bed bugs"],
+      "Lekki's mix of new-build estates and reclaimed low-lying land means a high water table, so drains and soakaways are a common way in for pests and get attention as part of any serious treatment.",
   },
   {
     id: "ajah",
@@ -169,8 +168,7 @@ export const serviceAreas = [
     blurb:
       "Fumigation and pest control across Ajah, Sangotedo, Badore, Addo and the surrounding estates, where our office is based.",
     context:
-      "Our office is at Renaissance Place in Good Homes Estate, so Ajah is the area we reach fastest. Rapid development here means a lot of properties sit next to cleared bush or active building sites, which pushes rodents and snakes toward occupied homes and makes perimeter treatment as important as indoor work.",
-    common: ["Termites", "Rodents", "Snakes", "Cockroaches"],
+      "Our office is at Renaissance Place in Good Homes Estate, so Ajah is the area we reach fastest. Rapid development here means a lot of properties sit next to cleared bush or active building sites, which pushes pests toward occupied homes and makes treating the compound and perimeter as important as indoor work.",
   },
   {
     id: "victoria-island",
@@ -180,17 +178,15 @@ export const serviceAreas = [
       "Discreet commercial and residential fumigation for Victoria Island offices, apartments and hospitality.",
     context:
       "VI is dense, commercial and largely high-rise, so the work here is mostly scheduled out-of-hours treatment for offices, restaurants and serviced apartments. Shared service ducts and refuse areas mean a single untreated unit can re-infest a whole floor — treating the whole building together often matters more than treating one unit well.",
-    common: ["Cockroaches in shared kitchens", "Rodents in service ducts", "Bed bugs in serviced apartments"],
   },
   {
     id: "ikoyi",
     name: "Ikoyi",
     zone: "lagosIsland",
     blurb:
-      "Residential fumigation and termite protection for Ikoyi homes, apartments and estates.",
+      "Residential fumigation and bed bug treatment for Ikoyi homes, apartments and estates.",
     context:
-      "Ikoyi's older housing stock and mature tree cover mean termite work here is often about protecting genuinely valuable timber — roof structures, joinery and hardwood floors that are expensive to replace. We survey before treating rather than blanket-spraying.",
-    common: ["Termites in older timber", "Rodents", "Bed bugs"],
+      "Ikoyi's older housing stock and mature tree cover give pests plenty of places to hide, from roof spaces to gardens. We survey before treating rather than blanket-spraying.",
   },
   {
     id: "ikeja",
@@ -200,7 +196,6 @@ export const serviceAreas = [
       "Fumigation for Ikeja GRA, Allen, Opebi, Oregun and the surrounding commercial districts.",
     context:
       "Ikeja combines residential GRA housing with heavy commercial and light industrial activity. Restaurants, warehouses and offices here usually need scheduled treatment rather than one-off visits, and food-handling premises often need a regular treatment schedule.",
-    common: ["Cockroaches in food premises", "Rodents in warehouses", "Termites"],
   },
   {
     id: "yaba",
@@ -210,7 +205,6 @@ export const serviceAreas = [
       "Fumigation for Yaba homes, student accommodation, hostels and offices.",
     context:
       "Yaba's high density of shared accommodation and student housing makes it one of the areas where bed bugs spread fastest — a single untreated room can re-infest the rest of a hostel within weeks. Where the building allows it, we treat block by block rather than room by room.",
-    common: ["Bed bugs in hostels", "Cockroaches", "Rodents"],
   },
   {
     id: "surulere",
@@ -220,17 +214,15 @@ export const serviceAreas = [
       "Residential and commercial fumigation across Surulere, Aguda, Ojuelegba and Masha.",
     context:
       "Surulere's older, densely built housing means shared walls and shared drainage — which is why treating one flat in isolation so often fails here. Drain and soakaway treatment is usually the part that makes the difference for recurring cockroach problems.",
-    common: ["Cockroaches", "Rodents", "Bed bugs"],
   },
   {
     id: "gbagada",
     name: "Gbagada",
     zone: "lagosMainland",
     blurb:
-      "Fumigation and termite treatment for Gbagada, Anthony, Oworonshoki and Phase 1 & 2 estates.",
+      "Fumigation and bed bug treatment for Gbagada, Anthony, Oworonshoki and Phase 1 & 2 estates.",
     context:
       "Gbagada's estates sit close to low-lying, waterlogged ground, so drains and soakaways are a common way in for cockroaches and rodents, and they need treating as part of any effective plan.",
-    common: ["Cockroaches", "Rodents", "Termites"],
   },
 ];
 

@@ -41,7 +41,7 @@ const Coverage = () => {
                 {island.map((a) => (
                   <li key={a.id}>
                     <Link
-                      to={`/areas/${a.id}`}
+                      to={`/areas#${a.id}`}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-2 rounded-lg bg-white/10 text-white border border-white/15 hover:bg-white hover:text-brand-800 transition-colors"
                     >
                       <MapPin size={13} aria-hidden="true" />
@@ -65,7 +65,7 @@ const Coverage = () => {
               {mainland.map((a) => (
                 <li key={a.id}>
                   <Link
-                    to={`/areas/${a.id}`}
+                    to={`/areas#${a.id}`}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-2 rounded-lg bg-white border border-bone-300 hover:border-brand-300 hover:text-brand-700 transition-colors"
                   >
                     <MapPin size={13} aria-hidden="true" />

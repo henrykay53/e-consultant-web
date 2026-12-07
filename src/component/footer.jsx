@@ -110,7 +110,7 @@ const Footer = () => {
               {serviceAreas.slice(0, 6).map((a) => (
                 <li key={a.id}>
                   <Link
-                    to={`/areas/${a.id}`}
+                    to={`/areas#${a.id}`}
                     className="hover:text-brass-300 transition-colors"
                   >
                     Fumigation in {a.name}
