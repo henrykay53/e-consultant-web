@@ -8,6 +8,7 @@ import AboutUsCounter from "./aboutCounter";
 import OurClients from "./ourClients";
 import CallBand from "./callBand";
 import ClosingCta from "./closingCta";
+import WorkGallery from "./workGallery";
 import { femi, chinedu, benard, fumigateImg } from "../assets/images";
 import { company, yearsOperating } from "../siteConfig";
 
@@ -154,6 +155,11 @@ const About = () => (
     </section>
 
     <AboutUsCounter />
+
+    <WorkGallery
+      eyebrow="Proof of work"
+      heading="What a job with us looks like"
+    />
 
     <section className="relative overflow-hidden bg-bone bugs-light section-y">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
