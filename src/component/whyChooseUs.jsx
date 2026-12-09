@@ -10,32 +10,32 @@ const reasons = [
   {
     icon: EyeOff,
     title: "Discreet by default",
-    body: "Uniformed technicians who work quietly and keep your job between you and us.",
+    body: "Uniformed technicians who work quietly and keep your job private.",
   },
   {
     icon: Clock3,
     title: "We work around your day",
-    body: "Early mornings, evenings and Sundays by arrangement — and we schedule Island jobs around the Lekki–Epe traffic, not through it.",
+    body: "Early mornings, evenings and Sundays by arrangement.",
   },
   {
     icon: Baby,
     title: "Safe around children and pets",
-    body: "Products and methods chosen with children and pets in mind, and clear re-entry times written down before we leave — not guessed at.",
+    body: "Products chosen with them in mind, and re-entry times written down.",
   },
   {
     icon: FileCheck2,
     title: "Registered and accountable",
-    body: "Registered with EHORECON and a member of PECAN, so you know exactly who you're letting in.",
+    body: "EHORECON registered and PECAN members. You know who you're letting in.",
   },
   {
     icon: ClipboardCheck,
     title: "Inspected, then quoted",
-    body: "We speak to you, inspect the property, then send a quote for you to agree. No surprises once the equipment is in your compound.",
+    body: "We see the problem first, then you agree the price. No surprises.",
   },
   {
     icon: RotateCcw,
     title: "Clear advice after the job",
-    body: "What we used, when it's safe to go back in, and what to change so pests have less reason to return.",
+    body: "What we used, when it's safe to go back in, and how to keep pests out.",
   },
 ];
 
@@ -50,21 +50,24 @@ const WhyChoose = () => (
             <span className="block text-brand-600">Few do it properly.</span>
           </h2>
           <p className="mt-5 text-ink-soft leading-relaxed">
-            Most complaints we hear about other companies aren&apos;t about pests
-            coming back. They&apos;re about a stranger who turned up late, in an
-            unmarked shirt, sprayed the skirting boards and left no paperwork.
+            The usual complaint about other companies: a stranger in an
+            unmarked shirt who sprayed the skirting boards and left no
+            paperwork. That isn&apos;t us.
           </p>
 
-          <div className="mt-8 rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-brand-950/15">
+          <figure className="relative mt-8 rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-brand-950/15">
             <img
               src={teamImage}
-              alt="The E Consultants fumigation team in uniform in Lagos"
+              alt="E Consultants technicians in uniform preparing a row of Stihl fogging machines before a job"
               width="900"
-              height="600"
+              height="1100"
               loading="lazy"
-              className="w-full h-64 md:h-72 object-cover"
+              className="w-full h-80 md:h-[26rem] object-cover"
             />
-          </div>
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/85 to-transparent p-4 pt-12 text-sm font-semibold text-white">
+              Our team checking the foggers before heading out
+            </figcaption>
+          </figure>
 
         </div>
 

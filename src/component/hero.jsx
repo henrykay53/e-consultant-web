@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
-import { ShieldCheck, BadgeCheck, Award, EyeOff } from "lucide-react";
+import { ShieldCheck, BadgeCheck, Award, EyeOff, ArrowDown } from "lucide-react";
 import { professionalImg, professionalSmallImg } from "../assets/images";
+import thumbRoadside from "../assets/images/work/job-ppe-roadside-96.webp";
+import thumbWall from "../assets/images/work/job-boundary-wall-96.webp";
+import thumbGate from "../assets/images/work/job-compound-gate-96.webp";
 import { company, yearsOperating } from "../siteConfig";
 import CallButton from "./callButton";
 import WhatsAppButton from "./whatsappButton";
@@ -79,6 +82,24 @@ const Hero = () => (
               </p>
             </div>
           </div>
+
+          {/* Jump to the real-job gallery: proof, one tap away. */}
+          <a
+            href="#our-work"
+            className="group absolute -top-5 -right-2 sm:-right-5 flex items-center gap-3 rounded-2xl bg-white border border-bone-300 shadow-xl pl-2.5 pr-4 py-2.5 hover:border-brand-300 transition-colors"
+          >
+            <span className="flex -space-x-3" aria-hidden="true">
+              {[thumbRoadside, thumbWall, thumbGate].map((t) => (
+                <img key={t} src={t} alt="" width="40" height="40" className="w-10 h-10 rounded-full object-cover border-2 border-white" />
+              ))}
+            </span>
+            <span className="text-sm font-bold text-ink leading-tight">
+              See recent jobs
+              <span className="flex items-center gap-1 text-xs font-semibold text-brand-700">
+                Real photos <ArrowDown size={12} className="group-hover:translate-y-0.5 transition-transform" aria-hidden="true" />
+              </span>
+            </span>
+          </a>
 
           {/* Registration seal — the brass reads as certification, not decoration. */}
           <div className="absolute -bottom-5 -left-3 sm:-left-6 bg-white rounded-2xl shadow-xl border border-bone-300 px-5 py-4 max-w-[15rem]">

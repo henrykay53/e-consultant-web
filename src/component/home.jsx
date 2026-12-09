@@ -7,6 +7,7 @@ import WhyChoose from "./whyChooseUs";
 import Coverage from "./coverage";
 import ClosingCta from "./closingCta";
 import QuoteProcess from "./quoteProcess";
+import WorkGallery from "./workGallery";
 import { company } from "../siteConfig";
 
 const Home = () => (
@@ -19,6 +20,8 @@ const Home = () => (
 
     <Hero />
     <TrustBadges />
+    {/* Proof before pitch: real jobs straight after the credentials. */}
+    <WorkGallery tone="bone" />
     <Services />
 
     {/* Conversion band #1 — placed straight after services, the point at

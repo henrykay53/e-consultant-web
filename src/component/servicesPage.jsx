@@ -12,6 +12,7 @@ import LiveStatus from "./liveStatus";
 import Coverage from "./coverage";
 import { services, pricingFactors, formatNaira } from "../data";
 import { iconMap } from "../serviceIcons";
+import WorkGallery from "./workGallery";
 import { company, absoluteUrl } from "../siteConfig";
 
 /**
@@ -356,6 +357,16 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* Real fumigation jobs, straight under the fumigation details. */}
+      <WorkGallery
+        id="fumigation-photos"
+        compact
+        eyebrow="On the job"
+        heading="General fumigation, as we actually do it"
+        intro="Photos from our own fogging jobs on Lagos estates. Open any photo to see it full size."
+        className="pt-0 md:pt-0"
+      />
 
       {/* FAQs + booking */}
       <section id="book" className="bg-bone section-y scroll-mt-24">
