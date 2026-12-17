@@ -1,12 +1,10 @@
 import {
-  Target, BadgeCheck, Leaf, FileCheck2,
-  SprayCan, Users,
+  FileCheck2, SprayCan, Users,
 } from "lucide-react";
 import Seo from "./seo";
 import PageHeader from "./pageHeader";
 import AboutUsCounter from "./aboutCounter";
 import OurClients from "./ourClients";
-import CallBand from "./callBand";
 import ClosingCta from "./closingCta";
 import WorkGallery from "./workGallery";
 import { femi, chinedu, benard, fumigateImg } from "../assets/images";
@@ -16,24 +14,6 @@ const team = [
   { name: "Benard", role: "Sprayer Technician", img: benard },
   { name: "Femi", role: "Fogger Technician", img: femi },
   { name: "Chinedu", role: "Fumigation Support", img: chinedu },
-];
-
-const pillars = [
-  {
-    icon: Target,
-    title: "Our mission",
-    body: "To clear pests properly the first time, without cutting corners on safety, and to leave a household feeling looked after rather than sprayed at.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Registered & accountable",
-    body: "A CAC-registered limited company, registered with EHORECON and a member of the Pest Control Association of Nigeria (PECAN).",
-  },
-  {
-    icon: Leaf,
-    title: "Safe by design",
-    body: "Products and methods chosen with children and pets in mind, with written re-entry times handed over before we leave your property.",
-  },
 ];
 
 const credentials = [
@@ -52,7 +32,7 @@ const About = () => (
     <PageHeader
       eyebrow={`Since ${company.foundedYear}`}
       title={`${yearsOperating} years of pest control in Lagos`}
-      lede={`${company.legalName} has been treating homes, estates and businesses across Lagos for ${yearsOperating} years. Our technicians are trained in-house — we don't subcontract day labour into your home.`}
+      lede="Homes, estates and businesses across Lagos. Our own team, trained in-house."
     />
 
     {/* Credentials sit directly under the header: the first thing a cautious
@@ -106,24 +86,16 @@ const About = () => (
           <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">
             Inspection first. Always.
           </h2>
-          <div className="mt-5 space-y-4 text-ink-soft leading-relaxed">
-            <p>
-              Most pest problems in Lagos get treated twice because nobody
-              looked properly the first time. A blanket spray clears what you
-              can see and leaves the nest where it is, so four weeks later
-              you&apos;re making the same phone call.
-            </p>
-            <p>
-              We inspect before we treat — drains, soakaways, roof voids, the
-              back of the kitchen units. Then we treat the source and write down
-              exactly what we used and when it&apos;s safe to go back in.
-            </p>
-          </div>
+          <p className="mt-5 text-lg text-ink-soft leading-relaxed">
+            A blanket spray misses the nest. We check drains, soakaways, roof
+            voids and kitchen units, treat the source, and write down what we
+            used and when it&apos;s safe to go back in.
+          </p>
 
           <ul className="mt-7 space-y-3">
             {[
-              [Users, "Uniformed technicians, trained in-house — no day-labour subcontractors"],
-              [FileCheck2, "Written notes on what we used and when it's safe to return"],
+              [Users, "Uniformed technicians, trained in-house"],
+              [FileCheck2, "Written re-entry times, every job"],
             ].map(([Icon, text]) => (
               <li key={text} className="flex items-start gap-3">
                 <Icon size={18} className="text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
@@ -131,25 +103,6 @@ const About = () => (
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <section className="bg-white section-y pt-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-6">
-          {pillars.map(({ icon: Icon, title, body }) => (
-            <article
-              key={title}
-              className="bg-bone border border-bone-300 p-7 rounded-2xl hover:border-brand-300 transition-colors"
-            >
-              <span className="inline-flex w-12 h-12 rounded-xl bg-brand-600 text-white items-center justify-center shadow-md shadow-brand-900/20">
-                <Icon size={22} aria-hidden="true" />
-              </span>
-              <h2 className="mt-4 font-display text-xl font-bold">{title}</h2>
-              <p className="text-ink-soft mt-2.5 leading-relaxed text-sm">{body}</p>
-            </article>
-          ))}
         </div>
       </div>
     </section>
@@ -165,10 +118,6 @@ const About = () => (
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <p className="eyebrow text-brass-600">The people who turn up</p>
         <h2 className="mt-3 text-4xl font-bold">Meet the technicians</h2>
-        <p className="text-ink-soft mt-4 max-w-2xl mx-auto leading-relaxed">
-          The same faces, job after job — trained in-house, not day-labour
-          subcontractors.
-        </p>
 
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mt-12">
           {team.map((member) => (
@@ -197,12 +146,6 @@ const About = () => (
     </section>
 
     <OurClients />
-
-    <CallBand
-      heading="Talk to the people who'll do the work"
-      body="No call centre, no middleman. You speak to the team that turns up at your gate."
-      source="band-about"
-    />
 
     <ClosingCta />
   </>

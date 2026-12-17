@@ -1,24 +1,24 @@
 import {
   Check, AlertCircle, ArrowRight, Search, Layers, BadgeCheck, FileCheck2,
-  Home, BedDouble, Building2, ClipboardList, Bug, TrendingUp,
+  Home, BedDouble, Building2, ClipboardList, Bug, Plus,
 } from "lucide-react";
 import Seo from "./seo";
 import PageHeader from "./pageHeader";
-import Form from "./form";
+import ContactOptions from "./contactOptions";
 import CallBand from "./callBand";
 import CallButton from "./callButton";
 import WhatsAppButton from "./whatsappButton";
 import LiveStatus from "./liveStatus";
-import Coverage from "./coverage";
-import { services, pricingFactors, formatNaira } from "../data";
+import { services } from "../data";
 import { iconMap } from "../serviceIcons";
 import WorkGallery from "./workGallery";
+import ProtocolTrail from "./protocolTrail";
 import { company, absoluteUrl } from "../siteConfig";
 
 /**
- * The one services page. Both services, their base prices, what moves the
- * price, and the full bed bug and fumigation detail all live here; the old
- * /services/<id> URLs redirect to the matching section (#<id>).
+ * The one services page. All three services and their full detail live
+ * here; the old /services/<id> URLs redirect to the matching section
+ * (#<id>). No prices: every job is priced after an inspection.
  */
 
 const detailIcons = {
@@ -41,27 +41,31 @@ const defaultSteps = [
 ];
 
 const generalFaqs = [
-  { q: "Is the base price what I'll pay?", a: "It's where every job starts: ₦100,000 for general fumigation and ₦250,000 for bed bug treatment. The final price depends on how bad the infestation is, the size of the building, the number of rooms, beds and furniture to treat, how far you are, and whether you need an express visit. We confirm it after the inspection, before any work starts." },
+  { q: "How much does it cost?", a: "It depends on the property: how bad the infestation is, the size of the building, the number of rooms, beds and furniture to treat, how far you are, and whether you need an express visit. Call or WhatsApp us with the area and what you're seeing, and we'll give you a firm price after the inspection, before any work starts." },
   { topic: "safety", q: "Is this safe for children and pets?", a: "We choose products and methods suited to homes with children and pets, and write down exact re-entry times before we leave. Keep children and pets out until then, and tell us in advance if anyone in the home is pregnant, asthmatic or has a weakened immune system." },
   { q: "Will the neighbours know?", a: "We keep visits low-key. Our technicians arrive in uniform, work quietly and keep your job between you and us." },
   { q: "Can you come today?", a: "Often, yes. Express and same-day visits are available at an extra cost. Call us and we'll tell you the earliest slot." },
 ];
 
-const sortedByPrice = [...services].sort((a, b) => a.basePrice - b.basePrice);
-const bedBugs = services.find((s) => s.id === "bed-bug-treatment");
-const fumigation = services.find((s) => s.id === "general-fumigation");
+const byId = (id) => services.find((s) => s.id === id);
+const bedBugs = byId("bed-bug-treatment");
+const fumigation = byId("general-fumigation");
+const termites = byId("termite-control");
+/** Overview order: the flagship in the middle. */
+const overview = [fumigation, bedBugs, termites];
 
 const faqs = [
   ...generalFaqs.slice(0, 1),
   ...bedBugs.faqs,
   ...fumigation.faqs.filter((f) => f.topic !== "leave"),
   ...fumigation.faqs.filter((f) => f.topic === "leave"),
+  ...termites.faqs,
   ...generalFaqs.slice(1),
 ];
 
 /* ------------------------------------------------------------------ */
 
-const PriceCard = ({ service }) => {
+const OverviewCard = ({ service }) => {
   const Icon = iconMap[service.icon] || Bug;
   const dark = service.featured;
   return (
@@ -80,19 +84,10 @@ const PriceCard = ({ service }) => {
         >
           <Icon size={20} aria-hidden="true" />
         </span>
-        {dark && <p className="eyebrow text-brass-300">Our specialist service</p>}
+        <p className={`eyebrow ${dark ? "text-brass-300" : "text-brass-600"}`}>{service.eyebrow}</p>
       </div>
 
       <h3 className="relative mt-5 font-display text-2xl font-bold">{service.title}</h3>
-
-      <p className="relative mt-3">
-        <span className={`block text-sm font-semibold ${dark ? "text-brand-100/70" : "text-ink-muted"}`}>
-          Base price from
-        </span>
-        <span className={`font-display text-4xl md:text-5xl font-bold ${dark ? "text-brass-300" : "text-brand-700"}`}>
-          {formatNaira(service.basePrice)}
-        </span>
-      </p>
 
       <p className={`relative mt-4 leading-relaxed ${dark ? "text-brand-100/85" : "text-ink-soft"}`}>
         {service.short}
@@ -139,33 +134,11 @@ const SignsList = ({ service }) => (
   </>
 );
 
-const Steps = ({ heading, steps }) => (
-  <>
-    <h3 className="text-2xl font-bold">{heading}</h3>
-    <ol className="mt-6 space-y-6">
-      {steps.map(([title, body], i) => (
-        <li key={title} className="flex gap-4">
-          <span className="w-9 h-9 rounded-xl bg-brand-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
-            {i + 1}
-          </span>
-          <div>
-            <h4 className="font-display text-lg font-bold">{title}</h4>
-            <p className="text-sm text-ink-soft mt-1 leading-relaxed">{body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </>
-);
-
 const SectionIntro = ({ service, eyebrow }) => (
   <div className="max-w-3xl">
     <p className="eyebrow text-brass-600">{eyebrow}</p>
-    <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">
-      {service.title}{" "}
-      <span className="text-brand-600">from {formatNaira(service.basePrice)}</span>
-    </h2>
-    <p className="mt-4 text-lg text-ink-soft leading-relaxed">{service.details}</p>
+    <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">{service.title}</h2>
+    <p className="mt-4 text-lg text-ink-soft leading-relaxed">{service.short}</p>
   </div>
 );
 
@@ -184,15 +157,6 @@ export default function ServicesPage() {
       provider: { "@id": `${company.url}/#business` },
       areaServed: { "@type": "City", name: "Lagos" },
       url: absoluteUrl(`/services#${s.id}`),
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "NGN",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: s.basePrice,
-          priceCurrency: "NGN",
-        },
-      },
     })),
     {
       "@context": "https://schema.org",
@@ -208,16 +172,16 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Bed Bug Treatment & Fumigation in Lagos — Prices"
-        description={`Bed bug treatment from ${formatNaira(bedBugs.basePrice)} and general fumigation from ${formatNaira(fumigation.basePrice)} in Lagos. Inspection first, final price agreed before work starts.`}
+        title="Pest Control Services in Lagos"
+        description="Bed bug treatment, general fumigation and termite control for homes, estates and businesses in Lagos. Call or WhatsApp us for a quote."
         path="/services"
         schema={schema}
       />
 
       <PageHeader
-        kicker="Bed bug treatment & fumigation in Lagos"
-        title="Two services, done properly"
-        lede={`${company.name} offers general fumigation and specialist bed bug treatment for homes, estates, short-lets, offices, schools and warehouses across Lagos.`}
+        kicker="Pest control services in Lagos"
+        title="Three services, done properly"
+        lede="Homes, estates, short-lets and businesses across Lagos."
       >
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <WhatsAppButton source="services-header" message={waMessage} />
@@ -226,40 +190,21 @@ export default function ServicesPage() {
         <div className="mt-5 flex justify-center"><LiveStatus /></div>
       </PageHeader>
 
-      {/* Prices */}
+      {/* Overview */}
       <section id="pricing" className="bg-white section-y scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="eyebrow text-brass-600">Prices</p>
+            <p className="eyebrow text-brass-600">What we do</p>
             <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">
-              Clear starting prices
+              Every property is different
             </h2>
-            <p className="mt-4 text-ink-soft">
-              These are base prices. We confirm your final price after the inspection, and
-              nothing starts until you&apos;ve agreed it.
+            <p className="mt-3 text-lg text-ink-soft">
+              So we inspect first and price the job in front of us. Call for a quote.
             </p>
           </div>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {sortedByPrice.map((s) => <PriceCard key={s.id} service={s} />)}
-          </div>
-
-          <div className="mt-12 max-w-5xl mx-auto rounded-3xl border border-brass-300 bg-brass-100/50 p-6 sm:p-8">
-            <h3 className="flex items-center gap-2.5 text-2xl font-bold">
-              <TrendingUp size={22} className="text-brass-600" aria-hidden="true" />
-              What can change the price
-            </h3>
-            <p className="mt-2 text-sm text-ink-soft">
-              The base price covers a typical job. It goes up when the job is bigger or more urgent:
-            </p>
-            <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {pricingFactors.map(({ title, body }) => (
-                <li key={title} className="rounded-2xl bg-white border border-bone-300 p-4">
-                  <p className="font-bold">{title}</p>
-                  <p className="mt-1 text-sm text-ink-soft leading-relaxed">{body}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-10 grid lg:grid-cols-3 gap-6">
+            {overview.map((s) => <OverviewCard key={s.id} service={s} />)}
           </div>
         </div>
       </section>
@@ -292,52 +237,29 @@ export default function ServicesPage() {
         </div>
 
         <div className="bg-white section-y">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
-            <div>
-              <SignsList service={bedBugs} />
-              <div className="mt-12 rounded-2xl border border-brass-300 bg-brass-100/50 p-6">
-                <h3 className="flex items-center gap-2.5 text-2xl font-bold">
-                  <ClipboardList size={22} className="text-brass-600" aria-hidden="true" />
-                  Before we arrive
-                </h3>
-                <p className="mt-2 text-sm text-ink-soft">
-                  Preparation makes the treatment work. We go through this with you on the call.
-                </p>
-                <ul className="mt-5 space-y-3">
-                  {bedBugs.prep.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <Check size={17} className="text-verified shrink-0 mt-0.5" aria-hidden="true" />
-                      <span className="text-sm text-ink-soft">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div>
-              <Steps heading="Our bed bug protocol" steps={bedBugs.protocol} />
-            </div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <div><SignsList service={bedBugs} /></div>
+            <details className="group rounded-2xl border border-brass-300 bg-brass-100/50 p-5 sm:p-6">
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <span className="flex items-center gap-2.5 text-xl font-bold font-display">
+                  <ClipboardList size={21} className="text-brass-600" aria-hidden="true" />
+                  How to prepare
+                </span>
+                <Plus size={18} className="text-brand-600 shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true" />
+              </summary>
+              <ul className="mt-5 space-y-3">
+                {bedBugs.prep.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check size={17} className="text-verified shrink-0 mt-0.5" aria-hidden="true" />
+                    <span className="text-sm text-ink-soft">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </div>
 
-        <div className="bg-bone section-y">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h3 className="text-2xl md:text-3xl font-bold">Bed bug treatment for every kind of property</h3>
-            <ul className="mt-8 grid md:grid-cols-3 gap-5">
-              {bedBugs.audiences.map(({ icon, title, body }) => {
-                const AIcon = detailIcons[icon] || Check;
-                return (
-                  <li key={title} className="rounded-2xl bg-white border border-bone-300 p-6 shadow-sm">
-                    <span className="inline-flex w-11 h-11 rounded-xl bg-brand-600 text-white items-center justify-center">
-                      <AIcon size={20} aria-hidden="true" />
-                    </span>
-                    <h4 className="mt-4 font-display text-lg font-bold">{title}</h4>
-                    <p className="mt-2 text-sm text-ink-soft leading-relaxed">{body}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
+        <ProtocolTrail heading="Our bed bug protocol" steps={bedBugs.protocol} tone="bone" />
       </section>
 
       <CallBand
@@ -348,61 +270,74 @@ export default function ServicesPage() {
       />
 
       {/* Fumigation */}
-      <section id={fumigation.id} className="scroll-mt-24 bg-white section-y">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionIntro service={fumigation} eyebrow="Whole-property treatment" />
-          <div className="mt-12 grid lg:grid-cols-2 gap-12">
-            <div><SignsList service={fumigation} /></div>
-            <div><Steps heading="How general fumigation works" steps={fumigation.protocol || defaultSteps} /></div>
+      <section id={fumigation.id} className="scroll-mt-24">
+        <div className="bg-white section-y">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <SectionIntro service={fumigation} eyebrow="Whole-property treatment" />
+            <div className="lg:pt-10"><SignsList service={fumigation} /></div>
           </div>
         </div>
+
+        <ProtocolTrail
+          heading="How general fumigation works"
+          steps={fumigation.protocol || defaultSteps}
+          tone="bone"
+        />
       </section>
 
-      {/* Real fumigation jobs, straight under the fumigation details. */}
+      {/* Real fumigation jobs */}
       <WorkGallery
         id="fumigation-photos"
         compact
         eyebrow="On the job"
         heading="General fumigation, as we actually do it"
-        intro="Photos from our own fogging jobs on Lagos estates. Open any photo to see it full size."
-        className="pt-0 md:pt-0"
+        intro="Open any photo to see it full size."
       />
+
+      <CallBand
+        heading="Seeing mud tubes or hollow wood?"
+        body="Termites do the most damage before you notice them. Tell us what you've seen and we'll come and inspect."
+        source="band-services-termite"
+        message={`Hello ${company.name}, I'd like to book a termite inspection.`}
+      />
+
+      {/* Termites */}
+      <section id={termites.id} className="scroll-mt-24">
+        <div className="bg-white section-y">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <SectionIntro service={termites} eyebrow={termites.eyebrow} />
+            <div className="lg:pt-10"><SignsList service={termites} /></div>
+          </div>
+        </div>
+
+        <ProtocolTrail heading="How termite control works" steps={termites.protocol} tone="bone" />
+      </section>
 
       {/* FAQs + booking */}
       <section id="book" className="bg-bone section-y scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.1fr_0.9fr] gap-12">
-          <div>
-            <h2 className="text-3xl font-bold">Questions about our services</h2>
-            <div className="mt-6 rounded-2xl border border-bone-300 bg-white divide-y divide-bone-300 overflow-hidden">
-              {faqs.map(({ q, a }) => (
-                <details key={q} className="group p-5">
-                  <summary className="cursor-pointer font-semibold list-none flex items-center justify-between gap-4">
-                    {q}
-                    <ArrowRight
-                      size={16}
-                      className="text-brand-600 shrink-0 group-open:rotate-90 transition-transform"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="mt-3 text-sm text-ink-soft leading-relaxed">{a}</p>
-                </details>
-              ))}
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow text-brass-600">FAQ</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">Questions</h2>
+            <p className="mt-3 text-ink-soft">Not answered here? Ask us directly.</p>
+            <ContactOptions source="services-page" layout="stack" className="mt-6" />
           </div>
 
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-2xl font-bold">Book an inspection</h2>
-            <p className="mt-2 text-sm text-ink-muted">
-              Two minutes. Or ring us — it&apos;s usually faster.
-            </p>
-            <div className="mt-5">
-              <Form source="services-page" />
-            </div>
+          <div className="faq border-t border-bone-300">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="group border-b border-bone-300">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold leading-snug transition-colors hover:text-brand-700 [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span className="inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-full border border-bone-300 bg-white text-brand-700 transition-colors group-open:bg-brand-600 group-open:border-brand-600 group-open:text-white">
+                    <Plus size={16} className="transition-transform duration-300 group-open:rotate-45" aria-hidden="true" />
+                  </span>
+                </summary>
+                <p className="pb-6 pr-14 text-ink-soft leading-relaxed">{a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
-
-      <Coverage />
     </>
   );
 }

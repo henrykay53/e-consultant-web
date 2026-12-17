@@ -38,7 +38,7 @@ export const company = {
     Thu: ["08:00", "17:00"],
     Fri: ["08:00", "17:00"],
     Sat: ["08:00", "17:00"],
-    Sun: null,
+    Sun: ["08:00", "17:00"],
   },
   gaId: "G-PEN5VGLJFT",
 

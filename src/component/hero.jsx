@@ -1,22 +1,14 @@
-import { Link } from "react-router-dom";
-import { ShieldCheck, BadgeCheck, Award, EyeOff, ArrowDown } from "lucide-react";
+import { ShieldCheck, ArrowDown } from "lucide-react";
 import { professionalImg, professionalSmallImg } from "../assets/images";
 import thumbRoadside from "../assets/images/work/job-ppe-roadside-96.webp";
 import thumbWall from "../assets/images/work/job-boundary-wall-96.webp";
 import thumbGate from "../assets/images/work/job-compound-gate-96.webp";
-import { company, yearsOperating } from "../siteConfig";
+import { company } from "../siteConfig";
 import CallButton from "./callButton";
 import WhatsAppButton from "./whatsappButton";
 import LiveStatus from "./liveStatus";
 
 const WA_MESSAGE = `Hello ${company.name}, I need fumigation. Here's my location:`;
-
-const proofPoints = [
-  { icon: BadgeCheck, label: `${yearsOperating} years in operation` },
-  { icon: ShieldCheck, label: "EHORECON registered" },
-  { icon: EyeOff, label: "Discreet, uniformed team" },
-  { icon: Award, label: "PECAN member" },
-];
 
 const Hero = () => (
   <section className="relative overflow-hidden bg-gradient-to-b from-bone-200 via-bone to-bone bugs-light">
@@ -39,11 +31,9 @@ const Hero = () => (
             </span>
           </h1>
 
-          <p className="mt-6 text-lg text-ink-soft max-w-xl leading-relaxed">
-            Specialist bed bug treatment from ₦250,000 and general
-            fumigation from ₦100,000, for homes, estates, short-lets and businesses across
-            Lagos Island and the Mainland. Every job is done by our own
-            uniformed technicians, trained in-house.
+          <p className="mt-6 text-lg text-ink-soft max-w-md leading-relaxed">
+            Bed bug treatment, fumigation and termite control by our own
+            uniformed team, across Lagos. Call us for a quote.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -55,14 +45,6 @@ const Hero = () => (
             <LiveStatus />
           </div>
 
-          <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-3 max-w-lg">
-            {proofPoints.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-ink-soft">
-                <Icon size={17} className="text-brass-500 shrink-0" aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="relative">
@@ -114,23 +96,6 @@ const Hero = () => (
         </div>
       </div>
 
-      <p className="mt-14 lg:mt-16 text-center text-sm text-ink-muted">
-        Getting bitten at night?{" "}
-        <Link
-          to="/services#bed-bug-treatment"
-          className="font-semibold text-brand-700 underline underline-offset-4 decoration-brand-300 hover:decoration-brand-600"
-        >
-          See how we treat bed bugs
-        </Link>
-        <span className="mx-2" aria-hidden="true">·</span>
-        Not sure what you&apos;re dealing with?{" "}
-        <Link
-          to="/services"
-          className="font-semibold text-brand-700 underline underline-offset-4 decoration-brand-300 hover:decoration-brand-600"
-        >
-          Match your problem to a treatment
-        </Link>
-      </p>
     </div>
   </section>
 );

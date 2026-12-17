@@ -1,10 +1,10 @@
 /* ------------------------------------------------------------------ *
  * SERVICES
- * We offer two services, both shown on the one /services page. Each
+ * We offer three services, all shown on the one /services page. Each
  * `id` doubles as the anchor of its section there (/services#<id>).
  *
- * `basePrice` is the starting price in naira. The final quote depends on
- * the factors in `pricingFactors` below and is agreed after inspection.
+ * No prices on the site: every job is priced after an inspection, and
+ * we'd rather people call than be put off by a figure.
  *
  * Bed bugs are the flagship (`featured: true`) and also carry the
  * `highlights`, `protocol`, `prep` and `audiences` fields.
@@ -16,8 +16,8 @@ export const services = [
     signsHeading: "How to tell you have bed bugs",
     icon: "bedBug",
     featured: true,
+    eyebrow: "Our specialist service",
     title: "Bed Bug Treatment",
-    basePrice: 250000,
     short: "A two-treatment programme that covers the whole room, timed to the hatch cycle and checked before we sign off.",
     details:
       "Bed bug treatment is the work we are best known for. Bed bugs hide in seams, joints and cracks, not just mattresses, and their eggs survive a single spray. So we treat the whole room system — frame, furniture, skirting and soft furnishings — twice, then come back to confirm they're gone.",
@@ -94,8 +94,8 @@ export const services = [
     id: "general-fumigation",
     signsHeading: "When a full fumigation makes sense",
     icon: "fumigation",
+    eyebrow: "Whole-property treatment",
     title: "General Fumigation",
-    basePrice: 100000,
     short: "Whole-property treatment before you move in, after a build, or on a schedule for commercial premises.",
     details:
       "Whole-property treatment for the common household pests in one visit, with clear safety steps for people, pets and plants. A good choice before moving in, after a build, or on a schedule for commercial premises.",
@@ -126,19 +126,51 @@ export const services = [
       },
     ],
   },
+  {
+    id: "termite-control",
+    signsHeading: "Signs of termites",
+    icon: "termite",
+    eyebrow: "Protect the structure",
+    title: "Termite Control",
+    short: "We find the colony's way in, treat the soil and timber it's attacking, and protect the building against it coming back.",
+    details:
+      "Termites eat timber from the inside, so by the time you see damage the colony has usually been at work for months. We trace the mud tubes back to where they enter, treat the soil and infested wood, and put a barrier around the structure so it isn't simply re-invaded.",
+    metaTitle: "Termite Control in Lagos",
+    metaDescription:
+      "Termite control in Lagos for homes, estates and commercial buildings: full inspection, soil and timber treatment, and a barrier around the structure.",
+    signs: [
+      "Thin mud tubes running up walls, foundations or door frames",
+      "Wood that sounds hollow when tapped, or crumbles under a screwdriver",
+      "Piles of discarded wings near windows and doors, often after rain",
+      "Doors and windows that suddenly stick, or skirting that bubbles and sags",
+      "Fine, sawdust-like droppings below wooden fittings",
+    ],
+    includes: [
+      "Inspection of the structure, roof timbers, door frames, fittings and compound",
+      "Soil treatment around the foundation to stop termites getting in",
+      "Direct treatment of infested timber and furniture",
+      "Written findings and advice on moisture and wood that draw termites",
+    ],
+    protocol: [
+      ["Call us", "Tell us what you've seen and where: mud tubes, damaged wood or swarming wings. We book a time to come out."],
+      ["Full inspection", "We trace the activity back to where the termites are getting in and check how far the damage goes."],
+      ["Quote sent and agreed", "We confirm your price after the inspection. Nothing starts until you've agreed it."],
+      ["Soil treatment", "A treated barrier in the soil around the foundation, so the colony can't keep coming in."],
+      ["Timber treatment", "Infested frames, fittings and furniture are treated directly where the termites are feeding."],
+      ["Aftercare advice", "We show you what to fix — leaks, damp, wood touching soil — so termites have less reason to return."],
+    ],
+    faqs: [
+      {
+        q: "Can termites come back after treatment?",
+        a: "A soil barrier around the building is what stops them coming back, which is why we treat the soil as well as the wood. Fixing leaks and damp, and keeping timber off the ground, also helps.",
+      },
+      {
+        q: "Do you treat sites before building?",
+        a: "Yes. Ask us about treating the soil before the foundation goes in; it's the easiest time to protect a new building.",
+      },
+    ],
+  },
 ];
-
-/** What moves a quote above the base price. Shown on the services page. */
-export const pricingFactors = [
-  { title: "Level of infestation", body: "A heavy, long-standing infestation takes more product and more time than an early one." },
-  { title: "Size of the building", body: "Floor area, number of floors and the compound all add to the work." },
-  { title: "Rooms, beds and furniture", body: "For bed bugs, each room, bed, sofa and piece of furniture is treated by hand, so the count matters." },
-  { title: "Location and distance", body: "Jobs further from our base, or outside our usual areas, carry a travel cost." },
-  { title: "Urgency", body: "Express, same-day or out-of-hours visits cost more than a booked slot." },
-];
-
-/** ₦250,000 */
-export const formatNaira = (amount) => `₦${amount.toLocaleString("en-NG")}`;
 
 export const locationLabels = {
   lagosIsland: "Lagos Island",
@@ -156,6 +188,7 @@ export const serviceAreas = [
     id: "lekki",
     name: "Lekki",
     zone: "lagosIsland",
+    covers: "Phase 1 · Phase 2 · Chevron · Agungi · Osapa London",
     blurb:
       "Fumigation and pest control across Lekki Phase 1, Phase 2, Chevron, Agungi, Osapa London and the Lekki–Epe corridor.",
     context:
@@ -165,6 +198,7 @@ export const serviceAreas = [
     id: "ajah",
     name: "Ajah",
     zone: "lagosIsland",
+    covers: "Sangotedo · Badore · Addo · our home base",
     blurb:
       "Fumigation and pest control across Ajah, Sangotedo, Badore, Addo and the surrounding estates, where our office is based.",
     context:
@@ -174,6 +208,7 @@ export const serviceAreas = [
     id: "victoria-island",
     name: "Victoria Island",
     zone: "lagosIsland",
+    covers: "Offices · apartments · hotels",
     blurb:
       "Discreet commercial and residential fumigation for Victoria Island offices, apartments and hospitality.",
     context:
@@ -183,6 +218,7 @@ export const serviceAreas = [
     id: "ikoyi",
     name: "Ikoyi",
     zone: "lagosIsland",
+    covers: "Homes · apartments · estates",
     blurb:
       "Residential fumigation and bed bug treatment for Ikoyi homes, apartments and estates.",
     context:
@@ -192,6 +228,7 @@ export const serviceAreas = [
     id: "ikeja",
     name: "Ikeja",
     zone: "lagosMainland",
+    covers: "GRA · Allen · Opebi · Oregun",
     blurb:
       "Fumigation for Ikeja GRA, Allen, Opebi, Oregun and the surrounding commercial districts.",
     context:
@@ -201,6 +238,7 @@ export const serviceAreas = [
     id: "yaba",
     name: "Yaba",
     zone: "lagosMainland",
+    covers: "Homes · hostels · student housing · offices",
     blurb:
       "Fumigation for Yaba homes, student accommodation, hostels and offices.",
     context:
@@ -210,6 +248,7 @@ export const serviceAreas = [
     id: "surulere",
     name: "Surulere",
     zone: "lagosMainland",
+    covers: "Aguda · Ojuelegba · Masha",
     blurb:
       "Residential and commercial fumigation across Surulere, Aguda, Ojuelegba and Masha.",
     context:
@@ -219,6 +258,7 @@ export const serviceAreas = [
     id: "gbagada",
     name: "Gbagada",
     zone: "lagosMainland",
+    covers: "Anthony · Oworonshoki · Phase 1 & 2",
     blurb:
       "Fumigation and bed bug treatment for Gbagada, Anthony, Oworonshoki and Phase 1 & 2 estates.",
     context:
