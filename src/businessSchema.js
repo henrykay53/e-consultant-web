@@ -22,7 +22,7 @@ export const businessSchema = () => {
     image: absoluteUrl("/images/social-preview.jpg"),
     logo: absoluteUrl("/logo/logo.png"),
     description:
-      "Specialist bed bug treatment and general fumigation for homes and businesses across Lagos, Nigeria.",
+      "Bed bug treatment, general fumigation and termite control for homes and businesses across Lagos, Nigeria.",
     url: `${company.url}/`,
     telephone: company.phone,
     email: company.email,

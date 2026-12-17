@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { Bug, ArrowRight, Check } from "lucide-react";
-import { services, formatNaira } from "../data";
+import { services } from "../data";
 import { iconMap } from "../serviceIcons";
 
-const sortedByPrice = [...services].sort((a, b) => a.basePrice - b.basePrice);
+/** Flagship (bed bugs) in the middle. */
+const order = ["general-fumigation", "bed-bug-treatment", "termite-control"];
+const ordered = order.map((id) => services.find((s) => s.id === id)).filter(Boolean);
 
-/** One card per service, with its base price. Bed bugs, the flagship, is the dark one. */
+/** One card per service. Bed bugs, the flagship, is the dark one. */
 const ServiceCard = ({ service }) => {
   const Icon = iconMap[service.icon] || Bug;
   const dark = service.featured;
@@ -20,12 +22,9 @@ const ServiceCard = ({ service }) => {
       }`}
     >
       <p className={`relative inline-flex items-center gap-2 eyebrow ${dark ? "text-brass-300" : "text-brass-600"}`}>
-        <Icon size={16} aria-hidden="true" /> {dark ? "Our specialist service" : "Whole-property treatment"}
+        <Icon size={16} aria-hidden="true" /> {service.eyebrow}
       </p>
       <h3 className="relative mt-3 font-display text-3xl font-bold leading-tight">{service.title}</h3>
-      <p className={`relative mt-2 font-display text-2xl font-bold ${dark ? "text-brass-300" : "text-brand-700"}`}>
-        From {formatNaira(service.basePrice)}
-      </p>
       <p className={`relative mt-4 leading-relaxed ${dark ? "text-brand-100/85" : "text-ink-soft"}`}>
         {service.short}
       </p>
@@ -58,19 +57,15 @@ export default function Services() {
         <div className="text-center max-w-2xl mx-auto">
           <p className="eyebrow text-brass-600">What we do</p>
           <h2 className="mt-3 text-4xl md:text-5xl font-bold leading-tight">
-            Two services, done properly
+            Three services, done properly
           </h2>
           <p className="mt-4 text-lg text-ink-soft">
-            Base prices below. Your final price depends on the size of the job
-            and is agreed after we inspect.{" "}
-            <Link to="/services#pricing" className="font-semibold text-brand-700 underline underline-offset-4">
-              What changes the price
-            </Link>
+            Every property is different. Call us for a quote.
           </p>
         </div>
 
-        <div className="mt-10 grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {sortedByPrice.map((s) => <ServiceCard key={s.id} service={s} />)}
+        <div className="mt-10 grid lg:grid-cols-3 gap-6">
+          {ordered.map((s) => <ServiceCard key={s.id} service={s} />)}
         </div>
       </div>
     </section>

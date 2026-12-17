@@ -47,7 +47,7 @@ const hourGroups = () => {
   return groups.filter((g) => g.hours);
 };
 
-/** "Mon – Sat, 8am – 5pm", or "Monday – Saturday, 8am – 5pm" with long. */
+/** "Mon – Sun, 8am – 5pm", or "Monday – Sunday, 8am – 5pm" with long. */
 export const hoursSummary = ({ long = false } = {}) =>
   hourGroups()
     .map(({ days, hours }) => {

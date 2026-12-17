@@ -6,7 +6,7 @@ import { services } from "../data";
  * matching section there; anything unknown lands at the top.
  * (Static hosting redirects these too — see public/_redirects.)
  */
-const legacy = { disinfestation: "bed-bug-treatment", "detailed-fumigation": "general-fumigation" };
+const legacy = { disinfestation: "bed-bug-treatment", "detailed-fumigation": "general-fumigation", "termite-treatment": "termite-control" };
 
 export default function ServiceDetail() {
   const { id } = useParams();

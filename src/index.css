@@ -299,3 +299,25 @@
 @media (prefers-reduced-motion: reduce) {
   .round-pulse { animation: none; opacity: 0; }
 }
+
+/* Process breadcrumb: the step panel fades in when a step is chosen. */
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.step-in { animation: step-in 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.crumbs { scrollbar-width: none; }
+.crumbs::-webkit-scrollbar { display: none; }
+
+/* FAQ answers open smoothly where the browser supports it. */
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+}

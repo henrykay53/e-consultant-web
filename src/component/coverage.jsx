@@ -20,9 +20,7 @@ const Coverage = () => {
             Most days, we&apos;re on the Island
           </h2>
           <p className="mt-4 text-lg text-ink-soft">
-            Our vans are based on the Lekki–Epe axis, so Island bookings
-            usually get a same-day slot. We cross to the Mainland daily on
-            scheduled runs.
+            Same-day on the Island. Scheduled runs to the Mainland.
           </p>
         </div>
 
@@ -57,8 +55,7 @@ const Coverage = () => {
             <span className="eyebrow text-brass-600">Also covered</span>
             <h3 className="mt-2 font-display text-3xl font-bold">Lagos Mainland</h3>
             <p className="mt-2.5 text-ink-soft text-sm leading-relaxed">
-              Scheduled runs across the bridges. Book a day ahead and we&apos;ll fix
-              a time window rather than keep you waiting.
+              Book a day ahead for a time window.
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-2">
